@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
-import 'package:flutter_start_pack/common/pagination/model/model_with_id.dart';
+import 'package:jjajwo/common/pagination/model/model_with_id.dart';
 
 part 'sample_post_model.g.dart';
 

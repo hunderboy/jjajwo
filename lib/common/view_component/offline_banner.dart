@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/network/connectivity_provider.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/network/connectivity_provider.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 네트워크가 끊기면 화면 최상단에 "인터넷 연결이 끊겼어요" 배너를 띄운다.
 /// main.dart 의 MaterialApp.builder 에서 앱 전체를 감싸므로 모든 화면에 적용된다.

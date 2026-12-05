@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/lobby/view_component/ui_lobby_screen/lobby_main_content.dart';
+import 'package:jjajwo/lobby/view_component/ui_lobby_screen/lobby_main_content.dart';
 
 /// 로그인 후 가장 먼저 진입하는 메인 화면 (BottomNavigationBar 포함)
 class LobbyScreen extends ConsumerStatefulWidget {

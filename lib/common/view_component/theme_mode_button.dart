@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/common/theme/theme_mode_provider.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/common/theme/theme_mode_provider.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 테마 변경 버튼 (시스템 / 라이트 / 다크)
 /// AppBar actions 나 화면 우측 상단 등 어디서든 재사용한다.

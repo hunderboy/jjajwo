@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/const/env.dart';
-import 'package:flutter_start_pack/common/notification/local_notification_service.dart';
-import 'package:flutter_start_pack/common/notification/notification_tap_handler.dart';
-import 'package:flutter_start_pack/common/provider/route/go_router.dart';
-import 'package:flutter_start_pack/common/theme/app_theme.dart';
-import 'package:flutter_start_pack/common/theme/theme_mode_provider.dart';
-import 'package:flutter_start_pack/common/view_component/offline_banner.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/const/env.dart';
+import 'package:jjajwo/common/notification/local_notification_service.dart';
+import 'package:jjajwo/common/notification/notification_tap_handler.dart';
+import 'package:jjajwo/common/provider/route/go_router.dart';
+import 'package:jjajwo/common/theme/app_theme.dart';
+import 'package:jjajwo/common/theme/theme_mode_provider.dart';
+import 'package:jjajwo/common/view_component/offline_banner.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // Flutter 엔진과 위젯 바인딩을 먼저 초기화

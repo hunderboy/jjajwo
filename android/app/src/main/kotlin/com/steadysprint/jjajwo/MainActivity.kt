@@ -1,4 +1,4 @@
-package com.example.flutter_start_pack
+package com.steadysprint.jjajwo
 
 import io.flutter.embedding.android.FlutterActivity
 

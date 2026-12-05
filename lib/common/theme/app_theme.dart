@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:flutter_start_pack/common/const/colors.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
+import 'package:jjajwo/common/const/colors.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
 
 /// 라이트 / 다크 ThemeData
 /// 공통 위젯(AppBar, Divider, BottomNavigationBar 등)의 기본 색은 여기서 지정하고,

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/const/data.dart';
-import 'package:flutter_start_pack/common/storage/secure_storage.dart';
+import 'package:jjajwo/common/const/data.dart';
+import 'package:jjajwo/common/storage/secure_storage.dart';
 
 /// 앱 테마 모드 (시스템 / 라이트 / 다크)
 /// main.dart 에서 ref.watch(themeModeProvider) 로 MaterialApp.themeMode 에 연결한다.

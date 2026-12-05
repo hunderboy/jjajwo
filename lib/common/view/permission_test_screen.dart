@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:flutter_start_pack/common/layout/default_layout.dart';
-import 'package:flutter_start_pack/common/permission/app_permission.dart';
-import 'package:flutter_start_pack/common/permission/permission_request.dart';
-import 'package:flutter_start_pack/common/permission/permission_service.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/layout/default_layout.dart';
+import 'package:jjajwo/common/permission/app_permission.dart';
+import 'package:jjajwo/common/permission/permission_request.dart';
+import 'package:jjajwo/common/permission/permission_service.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 권한 테스트 화면 (마이 탭 → 권한 테스트)
 /// 각 권한의 현재 상태를 보여주고, 누르면 requestAppPermission 흐름을 실행한다.

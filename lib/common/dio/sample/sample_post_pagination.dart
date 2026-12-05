@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/dio/sample/sample_post_model.dart';
-import 'package:flutter_start_pack/common/dio/sample/sample_repository.dart';
-import 'package:flutter_start_pack/common/pagination/model/cursor_pagination_model.dart';
-import 'package:flutter_start_pack/common/pagination/model/pagination_params.dart';
-import 'package:flutter_start_pack/common/pagination/provider/pagination_notifier.dart';
-import 'package:flutter_start_pack/common/pagination/repository/base_pagination_repository.dart';
+import 'package:jjajwo/common/dio/sample/sample_post_model.dart';
+import 'package:jjajwo/common/dio/sample/sample_repository.dart';
+import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
+import 'package:jjajwo/common/pagination/model/pagination_params.dart';
+import 'package:jjajwo/common/pagination/provider/pagination_notifier.dart';
+import 'package:jjajwo/common/pagination/repository/base_pagination_repository.dart';
 
 /// 샘플 게시글 페이지네이션 (Lobby 홈 탭에서 사용)
 ///

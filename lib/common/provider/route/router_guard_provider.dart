@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:flutter_start_pack/common/app_update/model/app_update_status.dart';
-import 'package:flutter_start_pack/common/app_update/provider/app_update_provider.dart';
-import 'package:flutter_start_pack/common/provider/route/app_routes.dart';
-import 'package:flutter_start_pack/user/model/user_model.dart';
-import 'package:flutter_start_pack/user/provider/auth_state_provider.dart';
+import 'package:jjajwo/common/app_update/model/app_update_status.dart';
+import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
+import 'package:jjajwo/common/provider/route/app_routes.dart';
+import 'package:jjajwo/user/model/user_model.dart';
+import 'package:jjajwo/user/provider/auth_state_provider.dart';
 
 /// GoRouter 사용을 위해
 /// 각 Route 정보와 Redirect 로직을 가지고 있는 RouterGuardProvider

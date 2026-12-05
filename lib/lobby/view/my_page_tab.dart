@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:flutter_start_pack/common/layout/default_layout.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/common/theme/theme_mode_provider.dart';
-import 'package:flutter_start_pack/common/view/notification_test_screen.dart';
-import 'package:flutter_start_pack/common/view/permission_test_screen.dart';
-import 'package:flutter_start_pack/user/model/user_model.dart';
-import 'package:flutter_start_pack/user/provider/auth_state_provider.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/layout/default_layout.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/common/theme/theme_mode_provider.dart';
+import 'package:jjajwo/common/view/notification_test_screen.dart';
+import 'package:jjajwo/common/view/permission_test_screen.dart';
+import 'package:jjajwo/user/model/user_model.dart';
+import 'package:jjajwo/user/provider/auth_state_provider.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 마이 탭 : 로그인 유저 정보 + 로그아웃
 class MyPageTab extends ConsumerWidget {

@@ -4,10 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/notification/local_notification_service.dart';
-import 'package:flutter_start_pack/common/provider/route/go_router.dart';
-import 'package:flutter_start_pack/user/model/user_model.dart';
-import 'package:flutter_start_pack/user/provider/auth_state_provider.dart';
+import 'package:jjajwo/common/notification/local_notification_service.dart';
+import 'package:jjajwo/common/provider/route/go_router.dart';
+import 'package:jjajwo/user/model/user_model.dart';
+import 'package:jjajwo/user/provider/auth_state_provider.dart';
 
 /// 알림 탭 → 화면 이동 처리
 /// main.dart 의 App 에서 ref.watch(notificationTapHandlerProvider) 로 활성화한다.

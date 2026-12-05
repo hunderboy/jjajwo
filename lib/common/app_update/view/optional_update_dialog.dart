@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/app_update/model/app_update_status.dart';
-import 'package:flutter_start_pack/common/app_update/provider/app_update_provider.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/app_update/model/app_update_status.dart';
+import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 권장 업데이트 다이얼로그 (SplashScreen 에서 띄운다)
 /// 어느 버튼을 눌러도 appUpdateProvider 가 None 이 되어 RouterGuard 가 다음 화면으로 보낸다.

@@ -39,9 +39,9 @@ flutter run
 
 | Flavor | 앱 이름 | Android applicationId | iOS Bundle ID | 서버 |
 |--------|---------|----------------------|---------------|------|
-| dev | Start Pack Dev | `com.example.flutter_start_pack.dev` | `com.example.flutterStartPack.dev` | `https://dev-api.example.com` |
-| staging | Start Pack Stg | `com.example.flutter_start_pack.staging` | `com.example.flutterStartPack.staging` | `https://staging-api.example.com` |
-| prod | Flutter Start Pack | `com.example.flutter_start_pack` | `com.example.flutterStartPack` | `https://api.example.com` |
+| dev | Start Pack Dev | `com.steadysprint.jjajwo.dev` | `com.steadysprint.jjajwo.dev` | `https://dev-api.example.com` |
+| staging | Start Pack Stg | `com.steadysprint.jjajwo.staging` | `com.steadysprint.jjajwo.staging` | `https://staging-api.example.com` |
+| prod | Flutter Start Pack | `com.steadysprint.jjajwo` | `com.steadysprint.jjajwo` | `https://api.example.com` |
 
 ```bash
 flutter run --flavor staging
@@ -207,7 +207,8 @@ view_component/   # 해당 도메인 전용 UI 컴포넌트
 
 ## 새 프로젝트로 가져갈 때 할 일
 
-- [ ] `pubspec.yaml` 의 `name`, `description` 변경 (import 경로 `package:flutter_start_pack/` 일괄 변경)
+- [x] `pubspec.yaml`의 `name`과 Dart import 경로를 `jjajwo`로 변경
+- [ ] `pubspec.yaml`의 `description` 변경
 - [ ] Android `applicationId` / iOS Bundle Identifier, Flavor 별 앱 이름 변경 (위 "환경 분리" 참고)
 - [ ] `lib/common/const/env.dart` 의 Flavor 별 서버 주소 변경
 - [ ] `lib/common/error/app_exception.dart` 의 서버 에러 메세지 파싱(`_parseServerMessage`)을 서버 스펙에 맞게 수정

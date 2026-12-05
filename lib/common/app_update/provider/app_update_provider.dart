@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:flutter_start_pack/common/app_update/model/app_update_status.dart';
-import 'package:flutter_start_pack/common/app_update/model/app_version.dart';
-import 'package:flutter_start_pack/common/app_update/model/app_version_info.dart';
-import 'package:flutter_start_pack/common/app_update/repository/app_version_repository.dart';
-import 'package:flutter_start_pack/common/const/data.dart';
-import 'package:flutter_start_pack/common/storage/secure_storage.dart';
+import 'package:jjajwo/common/app_update/model/app_update_status.dart';
+import 'package:jjajwo/common/app_update/model/app_version.dart';
+import 'package:jjajwo/common/app_update/model/app_version_info.dart';
+import 'package:jjajwo/common/app_update/repository/app_version_repository.dart';
+import 'package:jjajwo/common/const/data.dart';
+import 'package:jjajwo/common/storage/secure_storage.dart';
 
 /// 설치된 앱 정보 (version 은 pubspec.yaml 의 version 에서 + 앞부분)
 /// 앱 시작 시 읽기에 실패하면 바로 업데이트 확인을 건너뛴다.

@@ -1,11 +1,11 @@
 import 'package:go_router/go_router.dart';
 
-import 'package:flutter_start_pack/common/app_update/view/force_update_screen.dart';
-import 'package:flutter_start_pack/common/view/notification_test_screen.dart';
-import 'package:flutter_start_pack/common/view/permission_test_screen.dart';
-import 'package:flutter_start_pack/common/view/splash_screen.dart';
-import 'package:flutter_start_pack/lobby/lobby_screen.dart';
-import 'package:flutter_start_pack/user/view/social_login_screen.dart';
+import 'package:jjajwo/common/app_update/view/force_update_screen.dart';
+import 'package:jjajwo/common/view/notification_test_screen.dart';
+import 'package:jjajwo/common/view/permission_test_screen.dart';
+import 'package:jjajwo/common/view/splash_screen.dart';
+import 'package:jjajwo/lobby/lobby_screen.dart';
+import 'package:jjajwo/user/view/social_login_screen.dart';
 
 /// 앱 전체 Route 목록
 /// 새로운 화면 추가 시 이곳에 GoRoute 를 추가한다.

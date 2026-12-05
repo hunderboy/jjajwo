@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:flutter_start_pack/l10n/gen/app_localizations.dart';
+import 'package:jjajwo/l10n/gen/app_localizations.dart';
 
 /// 앱에서 사용하는 권한 목록
 ///

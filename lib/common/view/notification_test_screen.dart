@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:flutter_start_pack/common/layout/default_layout.dart';
-import 'package:flutter_start_pack/common/notification/local_notification_service.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/common/view_component/toast/custom_snack_bar.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/layout/default_layout.dart';
+import 'package:jjajwo/common/notification/local_notification_service.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/common/view_component/toast/custom_snack_bar.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 로컬 알림 테스트 화면 (마이 탭 → 알림 테스트)
 /// 알림을 탭하면 payload('/notification-test?from=notification') 로 이 화면에 다시 진입한다.

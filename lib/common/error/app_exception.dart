@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 앱 전용 예외
 ///

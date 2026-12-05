@@ -1,7 +1,7 @@
 // ignore_for_file: constant_identifier_names
 import 'dart:io';
 
-import 'package:flutter_start_pack/common/const/env.dart';
+import 'package:jjajwo/common/const/env.dart';
 
 /// Secure Storage Key
 const ACCESS_TOKEN_KEY = 'ACCESS_TOKEN';

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_start_pack/lobby/view/home_tab.dart';
-import 'package:flutter_start_pack/lobby/view/my_page_tab.dart';
-import 'package:flutter_start_pack/lobby/view/search_tab.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/lobby/view/home_tab.dart';
+import 'package:jjajwo/lobby/view/my_page_tab.dart';
+import 'package:jjajwo/lobby/view/search_tab.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// Lobby 화면의 본문 + BottomNavigationBar
 /// IndexedStack 을 사용하여 탭 전환 시에도 각 탭의 상태(스크롤 위치 등)를 유지한다.

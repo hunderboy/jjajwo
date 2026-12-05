@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/app_update/model/app_update_status.dart';
-import 'package:flutter_start_pack/common/app_update/provider/app_update_provider.dart';
-import 'package:flutter_start_pack/common/app_update/view/optional_update_dialog.dart';
-import 'package:flutter_start_pack/common/const/colors.dart';
+import 'package:jjajwo/common/app_update/model/app_update_status.dart';
+import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
+import 'package:jjajwo/common/app_update/view/optional_update_dialog.dart';
+import 'package:jjajwo/common/const/colors.dart';
 
 /// Splash 화면
 /// 화면 자체는 UI 만 담당하고, 화면 전환은 RouterGuardProvider 가 담당한다.

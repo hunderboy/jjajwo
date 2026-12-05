@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/error/app_exception.dart';
-import 'package:flutter_start_pack/common/pagination/model/cursor_pagination_model.dart';
-import 'package:flutter_start_pack/common/pagination/model/model_with_id.dart';
-import 'package:flutter_start_pack/common/pagination/provider/pagination_notifier.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/common/view_component/toast/custom_snack_bar.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/error/app_exception.dart';
+import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
+import 'package:jjajwo/common/pagination/model/model_with_id.dart';
+import 'package:jjajwo/common/pagination/provider/pagination_notifier.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/common/view_component/toast/custom_snack_bar.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 무한스크롤 리스트 (PaginationNotifier 와 함께 사용)
 ///

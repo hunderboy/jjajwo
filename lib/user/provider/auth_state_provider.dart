@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import 'package:flutter_start_pack/common/const/data.dart';
-import 'package:flutter_start_pack/common/storage/secure_storage.dart';
-import 'package:flutter_start_pack/user/model/user_model.dart';
+import 'package:jjajwo/common/const/data.dart';
+import 'package:jjajwo/common/storage/secure_storage.dart';
+import 'package:jjajwo/user/model/user_model.dart';
 
 /// 유저 상태를 관리하는 authStateProvider (UserModelBase? 상태 관리)
 ///   null             : 로그아웃 상태

@@ -3,22 +3,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_start_pack/common/app_update/model/app_update_status.dart';
-import 'package:flutter_start_pack/common/app_update/model/app_version_info.dart';
-import 'package:flutter_start_pack/common/app_update/provider/app_update_provider.dart';
-import 'package:flutter_start_pack/common/app_update/view/force_update_screen.dart';
-import 'package:flutter_start_pack/common/dio/sample/sample_post_model.dart';
-import 'package:flutter_start_pack/common/dio/sample/sample_post_pagination.dart';
-import 'package:flutter_start_pack/common/pagination/model/cursor_pagination_model.dart';
-import 'package:flutter_start_pack/common/pagination/model/pagination_params.dart';
-import 'package:flutter_start_pack/common/pagination/repository/base_pagination_repository.dart';
-import 'package:flutter_start_pack/common/notification/notification_tap_handler.dart';
-import 'package:flutter_start_pack/common/view/splash_screen.dart';
-import 'package:flutter_start_pack/lobby/lobby_screen.dart';
-import 'package:flutter_start_pack/main.dart';
-import 'package:flutter_start_pack/user/model/user_model.dart';
-import 'package:flutter_start_pack/user/provider/auth_state_provider.dart';
-import 'package:flutter_start_pack/user/view/social_login_screen.dart';
+import 'package:jjajwo/common/app_update/model/app_update_status.dart';
+import 'package:jjajwo/common/app_update/model/app_version_info.dart';
+import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
+import 'package:jjajwo/common/app_update/view/force_update_screen.dart';
+import 'package:jjajwo/common/dio/sample/sample_post_model.dart';
+import 'package:jjajwo/common/dio/sample/sample_post_pagination.dart';
+import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
+import 'package:jjajwo/common/pagination/model/pagination_params.dart';
+import 'package:jjajwo/common/pagination/repository/base_pagination_repository.dart';
+import 'package:jjajwo/common/notification/notification_tap_handler.dart';
+import 'package:jjajwo/common/view/splash_screen.dart';
+import 'package:jjajwo/lobby/lobby_screen.dart';
+import 'package:jjajwo/main.dart';
+import 'package:jjajwo/user/model/user_model.dart';
+import 'package:jjajwo/user/provider/auth_state_provider.dart';
+import 'package:jjajwo/user/view/social_login_screen.dart';
 
 /// Splash 대기(getMe) 없이 상태를 직접 바꿀 수 있는 테스트용 Notifier
 class FakeAuthStateNotifier extends AuthStateNotifier {

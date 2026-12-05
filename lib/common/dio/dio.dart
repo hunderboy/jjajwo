@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-import 'package:flutter_start_pack/common/const/data.dart';
-import 'package:flutter_start_pack/common/error/app_exception.dart';
-import 'package:flutter_start_pack/common/storage/secure_storage.dart';
-import 'package:flutter_start_pack/user/provider/auth_state_provider.dart';
+import 'package:jjajwo/common/const/data.dart';
+import 'package:jjajwo/common/error/app_exception.dart';
+import 'package:jjajwo/common/storage/secure_storage.dart';
+import 'package:jjajwo/user/provider/auth_state_provider.dart';
 
 /// 공통 BaseOptions (기본 Dio / 토큰 재발급 Dio / 재전송 Dio 가 같은 설정을 공유한다)
 BaseOptions _baseOptions() => BaseOptions(

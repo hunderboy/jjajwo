@@ -5,8 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_start_pack/common/const/data.dart';
-import 'package:flutter_start_pack/common/dio/dio.dart';
+import 'package:jjajwo/common/const/data.dart';
+import 'package:jjajwo/common/dio/dio.dart';
 
 /// 가짜 서버
 ///   - 일반 API     : 'Bearer $validToken' 이면 200, 아니면 401

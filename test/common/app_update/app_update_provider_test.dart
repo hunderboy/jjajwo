@@ -5,11 +5,11 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import 'package:flutter_start_pack/common/app_update/model/app_update_status.dart';
-import 'package:flutter_start_pack/common/app_update/model/app_version_info.dart';
-import 'package:flutter_start_pack/common/app_update/provider/app_update_provider.dart';
-import 'package:flutter_start_pack/common/app_update/repository/app_version_repository.dart';
-import 'package:flutter_start_pack/common/const/data.dart';
+import 'package:jjajwo/common/app_update/model/app_update_status.dart';
+import 'package:jjajwo/common/app_update/model/app_version_info.dart';
+import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
+import 'package:jjajwo/common/app_update/repository/app_version_repository.dart';
+import 'package:jjajwo/common/const/data.dart';
 
 class FakeAppVersionRepository implements IAppVersionRepository {
   AppVersionInfo info;

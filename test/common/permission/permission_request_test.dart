@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:flutter_start_pack/common/permission/app_permission.dart';
-import 'package:flutter_start_pack/common/permission/permission_request.dart';
-import 'package:flutter_start_pack/common/permission/permission_service.dart';
-import 'package:flutter_start_pack/common/theme/app_theme.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/permission/app_permission.dart';
+import 'package:jjajwo/common/permission/permission_request.dart';
+import 'package:jjajwo/common/permission/permission_service.dart';
+import 'package:jjajwo/common/theme/app_theme.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// OS 팝업 없이 권한 상태와 요청 결과를 정할 수 있는 가짜 서비스
 class FakePermissionService implements PermissionService {

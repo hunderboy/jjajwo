@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:flutter_start_pack/common/provider/route/router_guard_provider.dart';
+import 'package:jjajwo/common/provider/route/router_guard_provider.dart';
 
 /// 앱 전역 GoRouter
 /// main.dart 에서 ref.watch(routerProvider) 로 받아 MaterialApp.router 에 연결한다.

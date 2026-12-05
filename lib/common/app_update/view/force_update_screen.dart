@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/app_update/model/app_update_status.dart';
-import 'package:flutter_start_pack/common/app_update/provider/app_update_provider.dart';
-import 'package:flutter_start_pack/common/const/colors.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/app_update/model/app_update_status.dart';
+import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
+import 'package:jjajwo/common/const/colors.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 강제 업데이트 화면
 /// appUpdateProvider 가 AppUpdateRequired 이면 RouterGuard 가 이 화면으로 보내고, 다른 화면으로는 갈 수 없다.

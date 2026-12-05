@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_start_pack/common/pagination/model/cursor_pagination_model.dart';
-import 'package:flutter_start_pack/common/pagination/model/model_with_id.dart';
-import 'package:flutter_start_pack/common/pagination/model/pagination_params.dart';
-import 'package:flutter_start_pack/common/pagination/provider/pagination_notifier.dart';
-import 'package:flutter_start_pack/common/pagination/repository/base_pagination_repository.dart';
-import 'package:flutter_start_pack/common/pagination/view/pagination_list_view.dart';
-import 'package:flutter_start_pack/common/theme/app_theme.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
+import 'package:jjajwo/common/pagination/model/model_with_id.dart';
+import 'package:jjajwo/common/pagination/model/pagination_params.dart';
+import 'package:jjajwo/common/pagination/provider/pagination_notifier.dart';
+import 'package:jjajwo/common/pagination/repository/base_pagination_repository.dart';
+import 'package:jjajwo/common/pagination/view/pagination_list_view.dart';
+import 'package:jjajwo/common/theme/app_theme.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 class Item implements IModelWithId {
   @override

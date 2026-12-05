@@ -1,4 +1,4 @@
-import 'package:flutter_start_pack/common/app_update/model/app_version_info.dart';
+import 'package:jjajwo/common/app_update/model/app_version_info.dart';
 
 /// 업데이트 확인 결과
 ///   AppUpdateChecking : 확인 중 (Splash 유지)

@@ -1,6 +1,6 @@
-import 'package:flutter_start_pack/common/pagination/model/cursor_pagination_model.dart';
-import 'package:flutter_start_pack/common/pagination/model/model_with_id.dart';
-import 'package:flutter_start_pack/common/pagination/model/pagination_params.dart';
+import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
+import 'package:jjajwo/common/pagination/model/model_with_id.dart';
+import 'package:jjajwo/common/pagination/model/pagination_params.dart';
 
 /// 페이지네이션을 지원하는 Repository 가 구현하는 인터페이스
 ///

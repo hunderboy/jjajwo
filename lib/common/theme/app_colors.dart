@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_start_pack/common/const/colors.dart';
+import 'package:jjajwo/common/const/colors.dart';
 
 /// 의미 기반(semantic) 컬러
 /// - 위젯은 AppColor(팔레트)를 직접 쓰지 않고 context.colors.xxx 로 접근한다.

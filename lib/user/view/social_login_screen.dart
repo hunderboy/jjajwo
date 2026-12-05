@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_start_pack/common/const/colors.dart';
-import 'package:flutter_start_pack/common/layout/loader_overlay.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/common/view_component/theme_mode_button.dart';
-import 'package:flutter_start_pack/common/view_component/toast/custom_snack_bar.dart';
-import 'package:flutter_start_pack/user/model/user_model.dart';
-import 'package:flutter_start_pack/user/provider/auth_state_provider.dart';
-import 'package:flutter_start_pack/user/view_component/ui_social_login_screen/social_login_button.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/const/colors.dart';
+import 'package:jjajwo/common/layout/loader_overlay.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/common/view_component/theme_mode_button.dart';
+import 'package:jjajwo/common/view_component/toast/custom_snack_bar.dart';
+import 'package:jjajwo/user/model/user_model.dart';
+import 'package:jjajwo/user/provider/auth_state_provider.dart';
+import 'package:jjajwo/user/view_component/ui_social_login_screen/social_login_button.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 소셜 로그인 화면 (구글 / 애플 / 카카오 / 네이버)
 /// 로그인 성공 시 authStateProvider 상태가 UserModel 로 변경되고,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_start_pack/common/const/colors.dart';
-import 'package:flutter_start_pack/common/error/app_exception.dart';
-import 'package:flutter_start_pack/common/theme/app_colors.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/const/colors.dart';
+import 'package:jjajwo/common/error/app_exception.dart';
+import 'package:jjajwo/common/theme/app_colors.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 enum SnackBarType { positive, negative, info }
 

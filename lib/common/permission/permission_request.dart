@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:flutter_start_pack/common/permission/app_permission.dart';
-import 'package:flutter_start_pack/common/permission/permission_service.dart';
-import 'package:flutter_start_pack/l10n/l10n.dart';
+import 'package:jjajwo/common/permission/app_permission.dart';
+import 'package:jjajwo/common/permission/permission_service.dart';
+import 'package:jjajwo/l10n/l10n.dart';
 
 /// 권한이 필요한 기능을 쓰기 직전에 호출한다. 허용되면 true.
 ///

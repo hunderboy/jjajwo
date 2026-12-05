@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:flutter_start_pack/common/error/app_exception.dart';
-import 'package:flutter_start_pack/l10n/gen/app_localizations_ko.dart';
+import 'package:jjajwo/common/error/app_exception.dart';
+import 'package:jjajwo/l10n/gen/app_localizations_ko.dart';
 
 DioException _badResponse(int status, [Object? data]) {
   final options = RequestOptions(path: '/test');

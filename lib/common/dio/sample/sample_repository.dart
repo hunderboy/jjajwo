@@ -2,9 +2,9 @@ import 'package:dio/dio.dart' hide Headers;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:retrofit/retrofit.dart';
 
-import 'package:flutter_start_pack/common/const/data.dart';
-import 'package:flutter_start_pack/common/dio/dio.dart';
-import 'package:flutter_start_pack/common/dio/sample/sample_post_model.dart';
+import 'package:jjajwo/common/const/data.dart';
+import 'package:jjajwo/common/dio/dio.dart';
+import 'package:jjajwo/common/dio/sample/sample_post_model.dart';
 
 part 'sample_repository.g.dart';
 
