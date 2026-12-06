@@ -1,13 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import 'package:jjajwo/common/const/data.dart';
 import 'package:jjajwo/common/error/app_exception.dart';
-import 'package:jjajwo/common/storage/secure_storage.dart';
-import 'package:jjajwo/user/provider/auth_state_provider.dart';
 
 /// 공통 BaseOptions (기본 Dio / 토큰 재발급 Dio / 재전송 Dio 가 같은 설정을 공유한다)
 BaseOptions _baseOptions() => BaseOptions(
@@ -21,27 +18,19 @@ List<Interceptor> _loggerInterceptors() => [
 ];
 
 /// 공용 Dio
-/// Repository(Retrofit) 생성 시 ref.watch(dioProvider) 로 주입받아 사용한다.
-final dioProvider = Provider<Dio>((ref) {
+/// locator.dart 에서 한 번 만들어 등록하고, Repository(Retrofit) 생성 시 `getIt<Dio>()` 로 주입받아 사용한다.
+/// [onLogout] : Refresh 토큰까지 만료되었을 때 호출 (AuthBloc 에 로그아웃 이벤트 전달)
+Dio createDio({required FlutterSecureStorage storage, required VoidCallback onLogout}) {
   final dio = Dio(_baseOptions());
-
-  final storage = ref.watch(secureStorageProvider);
 
   /// 인터셉터 추가 : PrettyDioLogger (디버그 모드에서만 로그 출력)
   dio.interceptors.addAll(_loggerInterceptors());
 
   /// 인터셉터 추가 : CustomInterceptor (토큰 자동 주입 / 401 토큰 재발급)
-  dio.interceptors.add(
-    CustomInterceptor(
-      storage: storage,
-      onLogout: () async {
-        if (ref.mounted) await ref.read(authStateProvider.notifier).logout();
-      },
-    ),
-  );
+  dio.interceptors.add(CustomInterceptor(storage: storage, onLogout: onLogout));
 
   return dio;
-});
+}
 
 /// Interceptor
 ///

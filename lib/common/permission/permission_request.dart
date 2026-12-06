@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:jjajwo/common/di/locator.dart';
 import 'package:jjajwo/common/permission/app_permission.dart';
 import 'package:jjajwo/common/permission/permission_service.dart';
 import 'package:jjajwo/l10n/l10n.dart';
@@ -11,7 +11,6 @@ import 'package:jjajwo/l10n/l10n.dart';
 /// ```dart
 /// final granted = await requestAppPermission(
 ///   context,
-///   ref,
 ///   AppPermission.camera,
 ///   rationale: '프로필 사진을 찍으려면 카메라 권한이 필요해요.', // (선택) OS 팝업 전에 이유 설명
 /// );
@@ -30,11 +29,10 @@ import 'package:jjajwo/l10n/l10n.dart';
 ///   - iOS 는 첫 팝업에서 거부해도 permanentlyDenied 라서, 거부 직후 설정 안내가 한 번 나온다.
 Future<bool> requestAppPermission(
   BuildContext context,
-  WidgetRef ref,
   AppPermission appPermission, {
   String? rationale,
 }) async {
-  final service = ref.read(permissionServiceProvider);
+  final service = getIt<PermissionService>();
   final status = await service.status(appPermission.permission);
 
   switch (status) {

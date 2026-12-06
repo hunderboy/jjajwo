@@ -14,8 +14,11 @@ dependencies:
 
   cupertino_icons: ^1.0.8
 
-  # 상태관리 (리버팟)
-  flutter_riverpod: ^3.5.0
+  # 상태관리 (Cubit / Bloc)
+  flutter_bloc: ^9.1.2
+
+  # 의존성 주입 (서비스 로케이터)
+  get_it: ^9.3.0
 
   # 라우팅
   go_router: ^17.5.0

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:jjajwo/common/di/locator.dart';
 import 'package:jjajwo/common/permission/app_permission.dart';
 import 'package:jjajwo/common/permission/permission_request.dart';
 import 'package:jjajwo/common/permission/permission_service.dart';
@@ -42,22 +42,23 @@ void main() {
   /// 버튼을 누르면 requestAppPermission 을 실행하는 화면
   Future<void> pumpAndRequest(WidgetTester tester, {String? rationale}) async {
     result = null;
+    await getIt.reset();
+    getIt.registerSingleton<PermissionService>(service);
+    addTearDown(getIt.reset);
+
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [permissionServiceProvider.overrideWithValue(service)],
-        child: MaterialApp(
-          theme: AppTheme.light,
-          locale: const Locale('ko'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: Consumer(
-            builder: (context, ref, _) => Scaffold(
-              body: TextButton(
-                onPressed: () async {
-                  result = await requestAppPermission(context, ref, AppPermission.camera, rationale: rationale);
-                },
-                child: const Text('request'),
-              ),
+      MaterialApp(
+        theme: AppTheme.light,
+        locale: const Locale('ko'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async {
+                result = await requestAppPermission(context, AppPermission.camera, rationale: rationale);
+              },
+              child: const Text('request'),
             ),
           ),
         ),

@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'cursor_pagination_model.g.dart';
 
-/// 페이지네이션 상태 (PaginationNotifier 의 state)
+/// 페이지네이션 상태 (PaginationBloc 의 state)
 ///
 /// ```
 /// CursorPaginationLoading          : 첫 페이지 불러오는 중

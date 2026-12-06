@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -11,15 +10,12 @@ import 'package:timezone/timezone.dart' as tz;
 ///
 /// 사용 방법
 ///   main.dart        : await LocalNotificationService.instance.init();  (runApp 전 1회)
-///   권한 요청        : await ref.read(localNotificationProvider).requestPermission();
-///   즉시 알림        : ref.read(localNotificationProvider).show(title: '제목', body: '내용', payload: '/경로');
-///   예약 알림        : ref.read(localNotificationProvider).schedule(title: ..., after: Duration(minutes: 10));
+///   권한 요청        : `await getIt<LocalNotificationService>().requestPermission();`
+///   즉시 알림        : `getIt<LocalNotificationService>().show(title: '제목', body: '내용', payload: '/경로');`
+///   예약 알림        : `getIt<LocalNotificationService>().schedule(title: ..., after: Duration(minutes: 10));`
 ///
 /// payload 에 GoRouter 경로('/...')를 넣으면 알림 탭 시 해당 화면으로 이동한다.
 /// (이동 처리는 notification_tap_handler.dart)
-final localNotificationProvider = Provider<LocalNotificationService>((ref) {
-  return LocalNotificationService.instance;
-});
 
 class LocalNotificationService {
   LocalNotificationService._();

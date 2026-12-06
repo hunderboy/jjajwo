@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:jjajwo/common/layout/default_layout.dart';
 import 'package:jjajwo/common/theme/app_colors.dart';
-import 'package:jjajwo/common/theme/theme_mode_provider.dart';
+import 'package:jjajwo/common/theme/theme_mode_cubit.dart';
 import 'package:jjajwo/common/view/notification_test_screen.dart';
 import 'package:jjajwo/common/view/permission_test_screen.dart';
+import 'package:jjajwo/user/bloc/auth_bloc.dart';
 import 'package:jjajwo/user/model/user_model.dart';
-import 'package:jjajwo/user/provider/auth_state_provider.dart';
 import 'package:jjajwo/l10n/l10n.dart';
 
 /// 마이 탭 : 로그인 유저 정보 + 로그아웃
-class MyPageTab extends ConsumerWidget {
+class MyPageTab extends StatelessWidget {
   const MyPageTab({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authStateProvider);
-    final themeMode = ref.watch(themeModeProvider);
+  Widget build(BuildContext context) {
+    final user = context.watch<AuthBloc>().state;
+    final themeMode = context.watch<ThemeModeCubit>().state;
     final colors = context.colors;
     final l10n = context.l10n;
 
@@ -55,7 +55,7 @@ class MyPageTab extends ConsumerWidget {
                   ],
                   selected: {themeMode},
                   onSelectionChanged: (selected) =>
-                      ref.read(themeModeProvider.notifier).setThemeMode(selected.first),
+                      context.read<ThemeModeCubit>().setThemeMode(selected.first),
                 ),
               ],
             ),
@@ -81,8 +81,8 @@ class MyPageTab extends ConsumerWidget {
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             leading: Icon(Icons.logout_rounded, color: colors.danger),
             title: Text(l10n.myLogout, style: TextStyle(color: colors.danger)),
-            // 상태만 null 로 변경하면 RouterGuardProvider 가 로그인 화면으로 이동시킨다.
-            onTap: () => ref.read(authStateProvider.notifier).logout(),
+            // 로그아웃 이벤트로 상태가 null 이 되면 RouterGuard 가 로그인 화면으로 이동시킨다.
+            onTap: () => context.read<AuthBloc>().add(const AuthLogoutRequested()),
           ),
         ],
       ),

@@ -1,9 +1,7 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 /// permission_handler 호출을 감싼 서비스
-/// 테스트에서 permissionServiceProvider 를 가짜 객체로 바꿔 OS 권한 팝업 없이 흐름을 확인한다.
-final permissionServiceProvider = Provider<PermissionService>((ref) => const PermissionService());
+/// 테스트에서 getIt 에 가짜 PermissionService 를 등록해 OS 권한 팝업 없이 흐름을 확인한다.
 
 class PermissionService {
   const PermissionService();

@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:jjajwo/common/pagination/bloc/pagination_bloc.dart';
 import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
 import 'package:jjajwo/common/pagination/model/model_with_id.dart';
 import 'package:jjajwo/common/pagination/model/pagination_params.dart';
-import 'package:jjajwo/common/pagination/provider/pagination_notifier.dart';
 import 'package:jjajwo/common/pagination/repository/base_pagination_repository.dart';
 import 'package:jjajwo/common/pagination/view/pagination_list_view.dart';
 import 'package:jjajwo/common/theme/app_theme.dart';
@@ -48,43 +48,37 @@ class FakeRepository implements IBasePaginationRepository<Item> {
   }
 }
 
-final fakeRepositoryProvider = Provider<FakeRepository>((ref) => FakeRepository());
-
-class ItemPaginationNotifier extends PaginationNotifier<Item> {
-  @override
-  IBasePaginationRepository<Item> get repository => ref.read(fakeRepositoryProvider);
-}
-
-final itemPaginationProvider =
-    NotifierProvider<ItemPaginationNotifier, CursorPaginationBase>(ItemPaginationNotifier.new);
-
 void main() {
   late FakeRepository repo;
-  late ProviderContainer container;
+  late PaginationBloc<Item> bloc;
 
-  ItemPaginationNotifier notifier() => container.read(itemPaginationProvider.notifier);
-  CursorPaginationBase state() => container.read(itemPaginationProvider);
+  CursorPaginationBase state() => bloc.state;
   List<int> ids() => (state() as CursorPagination<Item>).data.map((e) => e.id).toList();
 
-  /// 첫 페이지 요청이 끝날 때까지 대기
-  Future<void> loadFirstPage() async {
-    container.read(itemPaginationProvider);
-    await Future<void>.delayed(Duration.zero);
-    await Future<void>.delayed(Duration.zero);
+  /// 이벤트 처리가 끝날 때까지 대기 (gate 로 막은 요청은 제외)
+  Future<void> settle() => pumpEventQueue();
+
+  Future<void> fetchMore() async {
+    bloc.add(const PaginationFetchedMore());
+    await settle();
   }
 
-  setUp(() {
-    repo = FakeRepository();
-    container = ProviderContainer(overrides: [fakeRepositoryProvider.overrideWithValue(repo)]);
-  });
+  Future<void> refresh() {
+    final done = Completer<void>();
+    bloc.add(PaginationRefreshed(completer: done));
+    return done.future;
+  }
 
-  tearDown(() => container.dispose());
+  setUp(() => repo = FakeRepository());
 
-  group('PaginationNotifier', () {
+  group('PaginationBloc', () {
+    setUp(() => bloc = PaginationBloc<Item>(repository: repo));
+    tearDown(() => bloc.close());
+
     test('처음에는 Loading 이고, 첫 페이지 20개를 불러온다', () async {
-      expect(container.read(itemPaginationProvider), isA<CursorPaginationLoading>());
+      expect(bloc.state, isA<CursorPaginationLoading>());
 
-      await loadFirstPage();
+      await settle();
 
       expect(ids(), List.generate(20, (i) => i + 1));
       expect((state() as CursorPagination).meta.hasMore, isTrue);
@@ -92,21 +86,21 @@ void main() {
     });
 
     test('fetchMore 는 마지막 id 를 커서로 다음 페이지를 이어 붙인다', () async {
-      await loadFirstPage();
+      await settle();
 
-      await notifier().fetchMore();
+      await fetchMore();
 
       expect(repo.requests.last.after, '20');
       expect(ids(), List.generate(40, (i) => i + 1));
     });
 
     test('마지막 페이지 이후에는 요청하지 않는다', () async {
-      await loadFirstPage();
-      await notifier().fetchMore(); // 21 ~ 40
-      await notifier().fetchMore(); // 41 ~ 50 (hasMore = false)
+      await settle();
+      await fetchMore(); // 21 ~ 40
+      await fetchMore(); // 41 ~ 50 (hasMore = false)
       final requestCount = repo.requests.length;
 
-      await notifier().fetchMore();
+      await fetchMore();
 
       expect(ids().length, 50);
       expect((state() as CursorPagination).meta.hasMore, isFalse);
@@ -114,15 +108,17 @@ void main() {
     });
 
     test('다음 페이지를 불러오는 중에 fetchMore 를 또 호출하면 무시한다', () async {
-      await loadFirstPage();
+      await settle();
       repo.gate = Completer<void>();
 
-      final first = notifier().fetchMore();
+      bloc.add(const PaginationFetchedMore());
+      await settle();
       expect(state(), isA<CursorPaginationFetchingMore<Item>>());
-      final second = notifier().fetchMore();
+      bloc.add(const PaginationFetchedMore());
+      await settle();
 
       repo.gate!.complete();
-      await Future.wait([first, second]);
+      await settle();
 
       expect(repo.requests.length, 2); // 첫 페이지 + 다음 페이지 1번
       expect(ids().length, 40);
@@ -130,70 +126,76 @@ void main() {
 
     test('첫 페이지 실패 → Error, paginate 로 다시 시도', () async {
       repo.fail = true;
-      await loadFirstPage();
+      await settle();
       expect(state(), isA<CursorPaginationError>());
 
       repo.fail = false;
-      await notifier().paginate();
+      bloc.add(const PaginationFetched());
+      await settle();
 
       expect(ids().length, 20);
     });
 
     test('다음 페이지 실패 → 기존 데이터를 유지한 채 FetchMoreError, 다시 시도하면 이어 붙인다', () async {
-      await loadFirstPage();
+      await settle();
       repo.fail = true;
 
-      await notifier().fetchMore();
+      await fetchMore();
 
       expect(state(), isA<CursorPaginationFetchMoreError<Item>>());
       expect(ids().length, 20);
 
       repo.fail = false;
-      await notifier().fetchMore();
+      await fetchMore();
 
       expect(state(), isNot(isA<CursorPaginationFetchMoreError<Item>>()));
       expect(ids().length, 40);
     });
 
     test('refresh 는 첫 페이지로 교체하고, 실패하면 기존 데이터를 유지한 채 에러를 던진다', () async {
-      await loadFirstPage();
-      await notifier().fetchMore();
+      await settle();
+      await fetchMore();
       expect(ids().length, 40);
 
-      await notifier().refresh();
+      await refresh();
       expect(ids().length, 20);
 
-      await notifier().fetchMore();
+      await fetchMore();
       repo.fail = true;
-      await expectLater(notifier().refresh(), throwsException);
+      await expectLater(refresh(), throwsException);
       expect(ids().length, 40);
     });
 
     test('새로고침 중 늦게 도착한 다음 페이지 응답은 무시한다', () async {
-      await loadFirstPage();
+      await settle();
       repo.gate = Completer<void>();
 
-      final more = notifier().fetchMore();
-      final refresh = notifier().refresh();
+      bloc.add(const PaginationFetchedMore());
+      await settle();
+      final refreshed = refresh();
+      await settle();
       repo.gate!.complete();
-      await Future.wait([more, refresh]);
+      await refreshed;
+      await settle();
 
       expect(ids(), List.generate(20, (i) => i + 1));
     });
   });
 
   group('PaginationListView', () {
+    /// 위젯 테스트는 FakeAsync 안에서 Bloc 을 만들어야 이벤트 처리가 pump 로 진행된다.
     Future<void> pump(WidgetTester tester) async {
+      bloc = PaginationBloc<Item>(repository: repo);
+      addTearDown(bloc.close);
       await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
+        BlocProvider.value(
+          value: bloc,
           child: MaterialApp(
             theme: AppTheme.light, // context.colors 사용
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: PaginationListView<Item>(
-                provider: itemPaginationProvider,
                 itemBuilder: (_, _, item) => SizedBox(height: 60, child: Text('item ${item.id}')),
               ),
             ),

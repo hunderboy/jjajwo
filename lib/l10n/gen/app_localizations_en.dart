@@ -69,6 +69,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginWithNaver => 'Continue with Naver';
 
   @override
+  String get loginProviderGoogle => 'Google';
+
+  @override
   String get loginProviderApple => 'Apple';
 
   @override

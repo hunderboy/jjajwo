@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:jjajwo/common/di/locator.dart';
 import 'package:jjajwo/common/layout/default_layout.dart';
 import 'package:jjajwo/common/permission/app_permission.dart';
 import 'package:jjajwo/common/permission/permission_request.dart';
@@ -12,16 +12,16 @@ import 'package:jjajwo/l10n/l10n.dart';
 /// 권한 테스트 화면 (마이 탭 → 권한 테스트)
 /// 각 권한의 현재 상태를 보여주고, 누르면 requestAppPermission 흐름을 실행한다.
 /// 설정 화면에서 권한을 바꾸고 돌아오면 상태를 다시 읽는다.
-class PermissionTestScreen extends ConsumerStatefulWidget {
+class PermissionTestScreen extends StatefulWidget {
   static String get routeName => 'permissionTest';
 
   const PermissionTestScreen({super.key});
 
   @override
-  ConsumerState<PermissionTestScreen> createState() => _PermissionTestScreenState();
+  State<PermissionTestScreen> createState() => _PermissionTestScreenState();
 }
 
-class _PermissionTestScreenState extends ConsumerState<PermissionTestScreen> with WidgetsBindingObserver {
+class _PermissionTestScreenState extends State<PermissionTestScreen> with WidgetsBindingObserver {
   final Map<AppPermission, PermissionStatus> _statuses = {};
 
   @override
@@ -44,7 +44,7 @@ class _PermissionTestScreenState extends ConsumerState<PermissionTestScreen> wit
   }
 
   Future<void> _loadStatuses() async {
-    final service = ref.read(permissionServiceProvider);
+    final service = getIt<PermissionService>();
     for (final appPermission in AppPermission.values) {
       final status = await service.status(appPermission.permission);
       if (!mounted) return;
@@ -56,7 +56,6 @@ class _PermissionTestScreenState extends ConsumerState<PermissionTestScreen> wit
     final l10n = context.l10n;
     await requestAppPermission(
       context,
-      ref,
       appPermission,
       rationale: l10n.permissionTestRationale(appPermission.label(l10n)),
     );

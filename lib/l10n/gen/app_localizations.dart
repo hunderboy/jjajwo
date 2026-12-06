@@ -218,6 +218,12 @@ abstract class AppLocalizations {
   /// **'네이버로 시작하기'**
   String get loginWithNaver;
 
+  /// No description provided for @loginProviderGoogle.
+  ///
+  /// In ko, this message translates to:
+  /// **'Google'**
+  String get loginProviderGoogle;
+
   /// No description provided for @loginProviderApple.
   ///
   /// In ko, this message translates to:

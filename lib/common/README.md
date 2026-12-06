@@ -5,25 +5,32 @@ Common은 앱 전체에서 공통으로 사용하는 상수, 네트워크, 라�
 
 ---
 
-## 주요 Provider
+## 의존성 주입 (get_it)
 
-| Provider | 역할 |
+`di/locator.dart` 의 `setupLocator()` 가 아래 항목을 lazy singleton 으로 등록합니다. (`main()` 에서 1회 호출)
+꺼낼 때는 `getIt<T>()` 를 쓰고, 앱 전역 Bloc / Cubit 은 `main.dart` 의 `App` 에서 `BlocProvider.value` 로 위젯 트리에 연결되어 화면에서 `context.read<T>()` / `context.watch<T>()` 로도 씁니다.
+
+| 등록 타입 | 역할 |
 |----------|------|
-| `routerProvider` | GoRouter 라우팅 설정 (authStateProvider 상태에 따른 리다이렉트 포함) |
-| `routerGuardProvider` | Route 목록과 redirect 로직 (`Provider`에서 관리하며 인증·업데이트 상태 변경 시 GoRouter 갱신) |
-| `dioProvider` | 공용 Dio (PrettyDioLogger + 토큰 자동 주입 인터셉터) |
-| `secureStorageProvider` | FlutterSecureStorage (토큰 저장) |
-| `sampleRepositoryProvider` | Retrofit Repository 예시 |
-| `localNotificationProvider` | 로컬 알림 (즉시 / 예약 / 취소 / 권한 요청) |
-| `notificationTapHandlerProvider` | 알림 탭 시 payload 경로로 화면 이동 (로그인 전이면 로그인 후 이동) |
-| `connectivityProvider` / `isOnlineProvider` | 네트워크 연결 상태 (끊기면 모든 화면 상단에 OfflineBanner 표시) |
-| `permissionServiceProvider` | permission_handler 래퍼 (테스트에서 가짜로 교체) |
-| `appUpdateProvider` | 앱 시작 시 강제 / 권장 업데이트 확인 (RouterGuard 가 결과로 화면 결정) |
+| `GoRouter` | 라우팅 설정 (`route/app_router.dart` 의 `createRouter`) |
+| `RouterGuard` | redirect 로직 (AuthBloc · AppUpdateCubit 상태 변경 시 GoRouter 갱신) |
+| `Dio` | 공용 Dio (PrettyDioLogger + 토큰 자동 주입 인터셉터, `dio.dart` 의 `createDio`) |
+| `FlutterSecureStorage` | 토큰 / 설정 저장 |
+| `SampleRepository` | Retrofit Repository 예시 |
+| `IBasePaginationRepository<SamplePostModel>` | 홈 탭 페이지네이션 예시 Repository |
+| `IAppVersionRepository` | 버전 정보 API (Remote Config 로 바꿀 때 이 등록만 교체) |
+| `LocalNotificationService` | 로컬 알림 (즉시 / 예약 / 취소 / 권한 요청) |
+| `NotificationTapHandler` | 알림 탭 시 payload 경로로 화면 이동 (로그인 전이면 로그인 후 이동, `main()` 에서 `start()`) |
+| `PermissionService` | permission_handler 래퍼 (테스트에서 가짜로 교체) |
+| `ConnectivityCubit` | 네트워크 연결 상태 (끊기면 모든 화면 상단에 OfflineBanner 표시) |
+| `ThemeModeCubit` | 시스템 / 라이트 / 다크 전환 + 저장 |
+| `AppUpdateCubit` | 앱 시작 시 강제 / 권장 업데이트 확인 (RouterGuard 가 결과로 화면 결정) |
+| `AuthBloc` | 로그인 상태 (`lib/user/README.md`) |
 
 ## 라우팅 흐름
 
-화면에서 직접 `context.go()` 하지 않고 `authStateProvider` 상태만 변경하면
-`RouterGuardProvider.redirectLogic` 이 화면을 결정합니다.
+화면에서 직접 `context.go()` 하지 않고 `AuthBloc` 에 이벤트만 보내면
+`RouterGuard.redirectLogic` 이 화면을 결정합니다.
 
 ```
 업데이트 Required           → /update (강제 업데이트, 다른 화면으로 못 감)
@@ -59,12 +66,12 @@ UserModel         → /  (Lobby)
 
 ```dart
 try {
-  await ref.read(sampleRepositoryProvider).createPost(body);
+  await getIt<SampleRepository>().createPost(body);
 } catch (e) {
   if (context.mounted) showErrorSnackBar(context, e); // 종류별 공통 문구로 스낵바
 }
 
-// 문구만 필요할 때 (예 : AsyncValue.error 화면)
+// 문구만 필요할 때 (예 : 에러 상태 화면)
 Text(AppException.from(error).message(context.l10n));
 ```
 
@@ -83,24 +90,24 @@ Text(AppException.from(error).message(context.l10n));
 
 1. 모델에 `implements IModelWithId` (id 를 커서로 사용)
 2. Repository 가 `IBasePaginationRepository<T>` 구현 (서버 형식이 같으면 Retrofit 에서 바로 `CursorPagination<T>` 반환)
-3. `PaginationNotifier<T>` 상속 + `NotifierProvider` 생성
-4. 화면에서 `PaginationListView<T>(provider: ..., itemBuilder: ...)`
+3. `di/locator.dart` 에 `IBasePaginationRepository<T>` 로 등록
+4. 화면에서 `BlocProvider` 로 `PaginationBloc<T>` 를 만들고 그 아래에 `PaginationListView<T>(itemBuilder: ...)`
 
 ```dart
-class PostPaginationNotifier extends PaginationNotifier<PostModel> {
-  @override
-  IBasePaginationRepository<PostModel> get repository => ref.read(postRepositoryProvider);
-}
-
-final postPaginationProvider =
-    NotifierProvider<PostPaginationNotifier, CursorPaginationBase>(PostPaginationNotifier.new);
-
-PaginationListView<PostModel>(
-  provider: postPaginationProvider,
-  separatorBuilder: (_, _) => const Divider(height: 1),
-  itemBuilder: (context, index, post) => ListTile(title: Text(post.title)),
+BlocProvider(
+  create: (_) => PaginationBloc<PostModel>(repository: getIt<IBasePaginationRepository<PostModel>>()),
+  child: PaginationListView<PostModel>(
+    separatorBuilder: (_, _) => const Divider(height: 1),
+    itemBuilder: (context, index, post) => ListTile(title: Text(post.title)),
+  ),
 );
 ```
+
+| 이벤트 | 동작 |
+|--------|------|
+| `PaginationFetched` | 첫 페이지 요청 (Bloc 생성 시 자동 / 에러 화면 다시 시도) |
+| `PaginationFetchedMore` | 다음 페이지 요청 (리스트 끝 근처에서 자동 / 하단 다시 시도) |
+| `PaginationRefreshed(completer:)` | 당겨서 새로고침 (실패하면 기존 목록 유지 + completer 로 에러 전달) |
 
 | 상태 | 화면 |
 |------|------|
@@ -116,7 +123,7 @@ PaginationListView<PostModel>(
 ## 강제 / 권장 업데이트 (app_update)
 
 ```
-앱 시작 → appUpdateProvider 가 버전 확인 (최대 5초)
+앱 시작 → AppUpdateCubit 이 버전 확인 (최대 5초)
   현재 < minVersion     → AppUpdateRequired → /update (ForceUpdateScreen)
   현재 < latestVersion  → AppUpdateOptional → Splash 에서 다이얼로그 (나중에 / 업데이트)
   그 외 / 확인 실패     → AppUpdateNone     → 평소 흐름
@@ -158,24 +165,24 @@ final granted = await requestAppPermission(context, ref, AppPermission.camera, r
 
 ```
 common/
-├── app_update/         # 강제 / 권장 업데이트 (model / repository / provider / view : ForceUpdateScreen, 다이얼로그)
+├── app_update/         # 강제 / 권장 업데이트 (model / repository / cubit / view : ForceUpdateScreen, 다이얼로그)
+├── di/                # get_it 서비스 로케이터 (locator.dart : setupLocator)
 ├── const/              # 상수값 (colors, data : 토큰 key / splash 시간, env : Flavor 별 서버 주소)
 ├── dio/                # Dio + Retrofit + JsonSerializable
-│   ├── dio.dart        #   dioProvider, CustomInterceptor
+│   ├── dio.dart        #   createDio, CustomInterceptor
 │   ├── response/       #   ApiResponse (공통 응답 모델)
 │   └── sample/         #   Retrofit Repository / JsonSerializable Model 예시
 ├── error/              # AppException (에러 종류별 공통 처리)
 ├── layout/             # DefaultLayout, LoaderOverlay (공통 레이아웃)
-├── network/            # connectivityProvider (네트워크 연결 상태)
+├── network/            # ConnectivityCubit (네트워크 연결 상태)
 ├── notification/       # 로컬 알림 서비스 + 알림 탭 라우팅
 ├── permission/         # 권한 처리 (AppPermission, PermissionService, requestAppPermission)
-├── pagination/         # 커서 페이지네이션 (model / repository / provider / view : PaginationListView)
-├── provider/route/     # go_router, router_guard_provider, app_routes
-├── storage/            # SecureStorage
+├── pagination/         # 커서 페이지네이션 (model / repository / bloc / view : PaginationListView)
+├── route/              # app_router (GoRouter), router_guard (RouterGuard), app_routes
 ├── theme/              # 라이트/다크 테마
 │   ├── app_colors.dart #   의미 기반 컬러 (ThemeExtension) : context.colors.xxx
 │   ├── app_theme.dart  #   AppTheme.light / AppTheme.dark
-│   └── theme_mode_provider.dart # 시스템/라이트/다크 전환 + 저장
+│   └── theme_mode_cubit.dart # 시스템/라이트/다크 전환 + 저장 (ThemeModeCubit)
 ├── view/               # SplashScreen, NotificationTestScreen, PermissionTestScreen
 └── view_component/     # 공통 UI 컴포넌트 (SnackBar, showErrorSnackBar, OfflineBanner 등)
 ```

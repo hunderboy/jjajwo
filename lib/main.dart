@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:jjajwo/common/app_update/cubit/app_update_cubit.dart';
 import 'package:jjajwo/common/const/env.dart';
+import 'package:jjajwo/common/di/locator.dart';
+import 'package:jjajwo/common/network/connectivity_cubit.dart';
 import 'package:jjajwo/common/notification/local_notification_service.dart';
 import 'package:jjajwo/common/notification/notification_tap_handler.dart';
-import 'package:jjajwo/common/provider/route/go_router.dart';
 import 'package:jjajwo/common/theme/app_theme.dart';
-import 'package:jjajwo/common/theme/theme_mode_provider.dart';
+import 'package:jjajwo/common/theme/theme_mode_cubit.dart';
 import 'package:jjajwo/common/view_component/offline_banner.dart';
 import 'package:jjajwo/l10n/l10n.dart';
+import 'package:jjajwo/user/bloc/auth_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized(); // Flutter 엔진과 위젯 바인딩을 먼저 초기화
@@ -27,31 +31,43 @@ void main() async {
   // KakaoSdk.init(nativeAppKey: '...');
   // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  runApp(
-    const ProviderScope(
-      child: App(),
-    ),
-  );
+  /// 서비스 / Repository / 앱 전역 Bloc·Cubit 등록 (common/di/locator.dart)
+  setupLocator();
+
+  /// 알림 탭 시 payload 경로로 화면 이동
+  getIt<NotificationTapHandler>().start();
+
+  runApp(const App());
 }
 
-class App extends ConsumerWidget {
+class App extends StatelessWidget {
   const App({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    // routerProvider 생성과 동시에 GoRouter 객체를 반환 받는다.
-    final router = ref.watch(routerProvider);
+  Widget build(BuildContext context) {
+    /// 앱 전역 Bloc / Cubit 을 위젯 트리에 연결 (생성 / close 는 getIt 이 담당)
+    /// 화면에서는 context.read<AuthBloc>() / context.watch<ThemeModeCubit>() 처럼 꺼내 쓴다.
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: getIt<AuthBloc>()),
+        BlocProvider.value(value: getIt<AppUpdateCubit>()),
+        BlocProvider.value(value: getIt<ThemeModeCubit>()),
+        BlocProvider.value(value: getIt<ConnectivityCubit>()),
+      ],
+      child: BlocBuilder<ThemeModeCubit, ThemeMode>(
+        builder: (context, themeMode) => _buildApp(themeMode),
+      ),
+    );
+  }
 
-    // 알림 탭 시 payload 경로로 화면 이동
-    ref.watch(notificationTapHandlerProvider);
-
+  Widget _buildApp(ThemeMode themeMode) {
     return MaterialApp.router(
       title: 'Flutter Start Pack',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ref.watch(themeModeProvider),
-      routerConfig: router,
+      themeMode: themeMode,
+      routerConfig: getIt<GoRouter>(),
 
       /// 모든 화면 공통
       ///   - 네트워크 끊김 배너

@@ -1,21 +1,13 @@
 import 'package:dio/dio.dart' hide Headers;
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:retrofit/retrofit.dart';
 
-import 'package:jjajwo/common/const/data.dart';
-import 'package:jjajwo/common/dio/dio.dart';
 import 'package:jjajwo/common/dio/sample/sample_post_model.dart';
 
 part 'sample_repository.g.dart';
 
-/// Provider
-final sampleRepositoryProvider = Provider<SampleRepository>((ref) {
-  final dio = ref.watch(dioProvider);
-  return SampleRepository(dio, baseUrl: sampleServerIP);
-});
-
 /// Retrofit 사용 예시 Repository
 /// 새로운 Repository 를 만들 때 이 파일을 복사해서 사용한다.
+/// 등록 : locator.dart 에서 `SampleRepository(getIt<Dio>(), baseUrl: sampleServerIP)`
 @RestApi()
 abstract class SampleRepository {
   factory SampleRepository(Dio dio, {String? baseUrl}) = _SampleRepository;

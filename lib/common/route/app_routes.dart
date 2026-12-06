@@ -44,7 +44,7 @@ List<GoRoute> buildAppRoutes() => [
     name: SplashScreen.routeName,
     builder: (_, _) => const SplashScreen(),
   ),
-  // 강제 업데이트 (appUpdateProvider 가 AppUpdateRequired 일 때 RouterGuard 가 이동)
+  // 강제 업데이트 (AppUpdateCubit 이 AppUpdateRequired 일 때 RouterGuard 가 이동)
   GoRoute(
     path: '/update',
     name: ForceUpdateScreen.routeName,

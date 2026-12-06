@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:jjajwo/common/di/locator.dart';
 import 'package:jjajwo/common/layout/default_layout.dart';
 import 'package:jjajwo/common/notification/local_notification_service.dart';
 import 'package:jjajwo/common/theme/app_colors.dart';
@@ -10,7 +10,7 @@ import 'package:jjajwo/l10n/l10n.dart';
 
 /// 로컬 알림 테스트 화면 (마이 탭 → 알림 테스트)
 /// 알림을 탭하면 payload('/notification-test?from=notification') 로 이 화면에 다시 진입한다.
-class NotificationTestScreen extends ConsumerWidget {
+class NotificationTestScreen extends StatelessWidget {
   static String get routeName => 'notificationTest';
 
   /// 알림 payload 로 사용할 경로
@@ -19,8 +19,8 @@ class NotificationTestScreen extends ConsumerWidget {
   const NotificationTestScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final service = ref.read(localNotificationProvider);
+  Widget build(BuildContext context) {
+    final service = getIt<LocalNotificationService>();
     final fromNotification = GoRouterState.of(context).uri.queryParameters['from'] == 'notification';
     final colors = context.colors;
     final l10n = context.l10n;

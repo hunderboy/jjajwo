@@ -1,20 +1,24 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:jjajwo/common/error/app_exception.dart';
+import 'package:jjajwo/common/pagination/bloc/pagination_bloc.dart';
 import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
 import 'package:jjajwo/common/pagination/model/model_with_id.dart';
-import 'package:jjajwo/common/pagination/provider/pagination_notifier.dart';
 import 'package:jjajwo/common/theme/app_colors.dart';
 import 'package:jjajwo/common/view_component/toast/custom_snack_bar.dart';
 import 'package:jjajwo/l10n/l10n.dart';
 
-/// 무한스크롤 리스트 (PaginationNotifier 와 함께 사용)
+/// 무한스크롤 리스트 (위쪽에서 BlocProvider 로 넣어준 `PaginationBloc<T>` 를 사용)
 ///
 /// ```dart
-/// PaginationListView<PostModel>(
-///   provider: postPaginationProvider,
-///   itemBuilder: (context, index, post) => ListTile(title: Text(post.title)),
+/// BlocProvider(
+///   create: (_) => PaginationBloc<PostModel>(repository: getIt<IBasePaginationRepository<PostModel>>()),
+///   child: PaginationListView<PostModel>(
+///     itemBuilder: (context, index, post) => ListTile(title: Text(post.title)),
+///   ),
 /// )
 /// ```
 ///
@@ -23,8 +27,7 @@ import 'package:jjajwo/l10n/l10n.dart';
 /// - 첫 페이지가 화면을 다 채우지 못해도 다음 페이지를 이어서 요청한다.
 /// - 아래로 당기면 새로고침 (실패 시 기존 목록 유지 + 에러 스낵바)
 /// - 다음 페이지 실패 시 리스트 하단에 "다시 시도" 버튼 (자동으로 계속 재시도하지 않음)
-class PaginationListView<T extends IModelWithId> extends ConsumerStatefulWidget {
-  final NotifierProvider<PaginationNotifier<T>, CursorPaginationBase> provider;
+class PaginationListView<T extends IModelWithId> extends StatefulWidget {
   final Widget Function(BuildContext context, int index, T item) itemBuilder;
 
   /// 아이템 사이 구분선 (예 : (_, _) => const Divider(height: 1))
@@ -38,7 +41,6 @@ class PaginationListView<T extends IModelWithId> extends ConsumerStatefulWidget 
 
   const PaginationListView({
     super.key,
-    required this.provider,
     required this.itemBuilder,
     this.separatorBuilder,
     this.emptyBuilder,
@@ -47,10 +49,10 @@ class PaginationListView<T extends IModelWithId> extends ConsumerStatefulWidget 
   });
 
   @override
-  ConsumerState<PaginationListView<T>> createState() => _PaginationListViewState<T>();
+  State<PaginationListView<T>> createState() => _PaginationListViewState<T>();
 }
 
-class _PaginationListViewState<T extends IModelWithId> extends ConsumerState<PaginationListView<T>> {
+class _PaginationListViewState<T extends IModelWithId> extends State<PaginationListView<T>> {
   final _controller = ScrollController();
 
   @override
@@ -65,23 +67,25 @@ class _PaginationListViewState<T extends IModelWithId> extends ConsumerState<Pag
     super.dispose();
   }
 
-  PaginationNotifier<T> get _notifier => ref.read(widget.provider.notifier);
+  PaginationBloc<T> get _bloc => context.read<PaginationBloc<T>>();
 
   /// 리스트 끝 근처면 다음 페이지 요청
   /// (다음 페이지 실패 상태에서는 사용자가 "다시 시도"를 누를 때까지 요청하지 않는다)
   void _loadMoreIfNeeded() {
     if (!_controller.hasClients) return;
-    if (ref.read(widget.provider) is CursorPaginationFetchMoreError) return;
+    if (_bloc.state is CursorPaginationFetchMoreError) return;
 
     final position = _controller.position;
     if (position.pixels >= position.maxScrollExtent - widget.loadMoreOffset) {
-      _notifier.fetchMore();
+      _bloc.add(const PaginationFetchedMore());
     }
   }
 
   Future<void> _refresh() async {
+    final done = Completer<void>();
+    _bloc.add(PaginationRefreshed(completer: done));
     try {
-      await _notifier.refresh();
+      await done.future;
     } catch (e) {
       if (mounted) showErrorSnackBar(context, e);
     }
@@ -89,11 +93,11 @@ class _PaginationListViewState<T extends IModelWithId> extends ConsumerState<Pag
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(widget.provider);
+    final state = context.watch<PaginationBloc<T>>().state;
 
     return switch (state) {
       CursorPaginationLoading() => const Center(child: CircularProgressIndicator()),
-      CursorPaginationError(:final error) => _ErrorView(error: error, onRetry: _notifier.paginate),
+      CursorPaginationError(:final error) => _ErrorView(error: error, onRetry: () => _bloc.add(const PaginationFetched())),
       CursorPagination<T>() => _buildList(state),
       // 다른 타입의 CursorPagination 이 들어오는 경우는 없지만 sealed switch 를 위해 둔다.
       CursorPagination() => const SizedBox.shrink(),
@@ -146,7 +150,7 @@ class _PaginationListViewState<T extends IModelWithId> extends ConsumerState<Pag
         child: Column(
           children: [
             Text(context.l10n.paginationFetchMoreFailed, style: TextStyle(color: context.colors.textTertiary)),
-            TextButton(onPressed: _notifier.fetchMore, child: Text(context.l10n.commonRetry)),
+            TextButton(onPressed: () => _bloc.add(const PaginationFetchedMore()), child: Text(context.l10n.commonRetry)),
           ],
         ),
       );

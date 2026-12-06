@@ -27,6 +27,7 @@
   "loginWithApple": "Apple로 시작하기",
   "loginWithKakao": "카카오로 시작하기",
   "loginWithNaver": "네이버로 시작하기",
+  "loginProviderGoogle": "Google",
   "loginProviderApple": "Apple",
   "loginProviderKakao": "카카오",
   "loginProviderNaver": "네이버",

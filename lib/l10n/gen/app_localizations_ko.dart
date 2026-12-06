@@ -69,6 +69,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get loginWithNaver => '네이버로 시작하기';
 
   @override
+  String get loginProviderGoogle => 'Google';
+
+  @override
   String get loginProviderApple => 'Apple';
 
   @override

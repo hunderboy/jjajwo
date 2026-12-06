@@ -27,6 +27,7 @@
   "loginWithApple": "Continue with Apple",
   "loginWithKakao": "Continue with Kakao",
   "loginWithNaver": "Continue with Naver",
+  "loginProviderGoogle": "Google",
   "loginProviderApple": "Apple",
   "loginProviderKakao": "Kakao",
   "loginProviderNaver": "Naver",

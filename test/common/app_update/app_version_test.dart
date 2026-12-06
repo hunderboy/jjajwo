@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:jjajwo/common/app_update/model/app_version.dart';
-import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
+import 'package:jjajwo/common/app_update/cubit/app_update_cubit.dart';
 import 'package:jjajwo/common/const/data.dart';
 
 void main() {

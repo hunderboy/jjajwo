@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:jjajwo/common/app_update/cubit/app_update_cubit.dart';
 import 'package:jjajwo/common/app_update/model/app_update_status.dart';
-import 'package:jjajwo/common/app_update/provider/app_update_provider.dart';
 import 'package:jjajwo/common/const/colors.dart';
 import 'package:jjajwo/common/theme/app_colors.dart';
 import 'package:jjajwo/l10n/l10n.dart';
 
 /// 강제 업데이트 화면
-/// appUpdateProvider 가 AppUpdateRequired 이면 RouterGuard 가 이 화면으로 보내고, 다른 화면으로는 갈 수 없다.
+/// AppUpdateCubit 이 AppUpdateRequired 이면 RouterGuard 가 이 화면으로 보내고, 다른 화면으로는 갈 수 없다.
 /// 스토어에서 업데이트하면 앱이 새로 실행되므로 이 화면을 벗어나는 처리는 따로 없다.
-class ForceUpdateScreen extends ConsumerWidget {
+class ForceUpdateScreen extends StatelessWidget {
   static String get routeName => 'update';
 
   const ForceUpdateScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final status = ref.watch(appUpdateProvider);
+  Widget build(BuildContext context) {
+    final status = context.watch<AppUpdateCubit>().state;
     final l10n = context.l10n;
     final colors = context.colors;
 
@@ -56,7 +56,7 @@ class ForceUpdateScreen extends ConsumerWidget {
                   width: double.infinity,
                   height: 52,
                   child: FilledButton(
-                    onPressed: () => ref.read(appUpdateProvider.notifier).openStore(),
+                    onPressed: () => context.read<AppUpdateCubit>().openStore(),
                     child: Text(l10n.updateNow),
                   ),
                 ),

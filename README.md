@@ -1,12 +1,13 @@
 # Flutter Start Pack
 
-새 Flutter 프로젝트를 시작할 때 매번 만드는 기본 구조(상태관리[riverpod], 라우팅, 네트워크, 로그인 흐름, 테마, 알림)를 미리 갖춰둔 스타트 팩입니다.
+새 Flutter 프로젝트를 시작할 때 매번 만드는 기본 구조(상태관리[bloc / cubit], 의존성 주입[get_it], 라우팅, 네트워크, 로그인 흐름, 테마, 알림)를 미리 갖춰둔 스타트 팩입니다.
 
 ## 포함된 기능
 
 | 영역 | 사용 기술 | 내용 |
 |------|-----------|------|
-| 상태관리 | flutter_riverpod 3.x | 전역 Provider 구조, 로그인 상태(`authStateProvider`) |
+| 상태관리 | flutter_bloc 9.x | 단순 상태는 Cubit, 인증 / 페이지네이션은 Bloc (로그인 상태 `AuthBloc`) |
+| 의존성 주입 | get_it 9.x | 서비스 / Repository / 앱 전역 Bloc·Cubit 을 `setupLocator()` 에서 등록 |
 | 라우팅 | go_router | 로그인 상태에 따라 Splash / Login / Lobby 자동 전환 (RouterGuard) |
 | 네트워크 | dio + retrofit + json_serializable | 토큰 자동 주입, 401 시 토큰 재발급 후 재전송 (동시 요청 대응) |
 | 저장소 | flutter_secure_storage | 토큰 / 테마 설정 저장 |
@@ -16,7 +17,7 @@
 | 환경 분리 | Flavor (dev / staging / prod) | 환경별 앱 이름, 번들 ID, 서버 주소 분리 (한 기기에 동시 설치 가능) |
 | 에러 처리 | AppException + connectivity_plus | 에러 종류별 공통 문구, 네트워크 끊김 배너 |
 | 다국어 | flutter_localizations + intl (ARB) | 한국어 / 영어, `context.l10n.xxx` |
-| 페이지네이션 | PaginationNotifier + PaginationListView | 커서 기반 무한스크롤, 새로고침, 다음 페이지 실패 시 다시 시도 |
+| 페이지네이션 | PaginationBloc + PaginationListView | 커서 기반 무한스크롤, 새로고침, 다음 페이지 실패 시 다시 시도 |
 | 아이콘 / 스플래시 | flutter_launcher_icons + flutter_native_splash | 앱 아이콘, Flutter 엔진이 뜨기 전 네이티브 스플래시 |
 | 업데이트 체크 | package_info_plus + url_launcher | 앱 시작 시 최소 / 최신 버전과 비교해 강제 / 권장 업데이트 안내 |
 | 권한 처리 | permission_handler | 권한 요청 → 설명 다이얼로그 → OS 팝업 → 설정 이동 안내를 한 함수로 |
@@ -112,8 +113,8 @@ GET /app/version?platform=ios   →   { "minVersion": "1.2.0", "latestVersion": 
 그 외 / 확인 실패     → 평소대로 진행 (서버 오류나 5초 시간 초과로 사용자를 막지 않음)
 ```
 
-- 코드는 `lib/common/app_update/` 에 있습니다. 화면 전환은 RouterGuard 가 `appUpdateProvider` 상태를 보고 정합니다.
-- 서버 경로와 응답 형식은 `app_version_repository.dart` 에서 맞춥니다. Firebase Remote Config 를 쓰려면 `IAppVersionRepository` 를 구현해서 `appVersionRepositoryProvider` 만 바꿉니다. (파일 안에 예시 있음)
+- 코드는 `lib/common/app_update/` 에 있습니다. 화면 전환은 RouterGuard 가 `AppUpdateCubit` 상태를 보고 정합니다.
+- 서버 경로와 응답 형식은 `app_version_repository.dart` 에서 맞춥니다. Firebase Remote Config 를 쓰려면 `IAppVersionRepository` 를 구현해서 `lib/common/di/locator.dart` 의 등록만 바꿉니다. (파일 안에 예시 있음)
 - 서버가 `storeUrl` 을 주지 않으면 Android 는 패키지 이름으로 플레이스토어 주소를, iOS 는 `lib/common/const/data.dart` 의 `appStoreId` 로 앱스토어 주소를 만듭니다.
 - 지금은 서버(`example.com`)가 없어서 확인이 실패하고 그대로 진행됩니다. 실제 서버를 연결하기 전까지는 이 상태가 정상입니다.
 
@@ -177,9 +178,9 @@ flutter test
 
 ```
 lib/
-├── main.dart     # 앱 진입점 (세로 고정, 알림 초기화, ProviderScope)
-├── common/       # 공통 : 상수, dio, 라우팅, 테마, 알림, 공통 UI   → lib/common/README.md
-├── user/         # 소셜 로그인, 로그인 상태(authStateProvider)          → lib/user/README.md
+├── main.dart     # 앱 진입점 (세로 고정, 알림 초기화, setupLocator, MultiBlocProvider)
+├── common/       # 공통 : 상수, DI, dio, 라우팅, 테마, 알림, 공통 UI → lib/common/README.md
+├── user/         # 소셜 로그인, 로그인 상태(AuthBloc)                   → lib/user/README.md
 ├── lobby/        # 로그인 후 메인 화면 (탭 : 홈 / 검색 / 마이)       → lib/lobby/README.md
 └── l10n/         # 다국어 ARB 파일 + 생성 코드(gen/)
 ```
@@ -188,7 +189,7 @@ lib/
 
 ```
 model/            # 데이터 모델
-provider/         # Riverpod Provider
+bloc/ cubit/      # Bloc / Cubit (단순 상태는 Cubit, 이벤트가 여러 개면 Bloc)
 repository/       # Retrofit Repository (필요할 때 추가, common/dio/sample 참고)
 view/             # 화면
 view_component/   # 해당 도메인 전용 UI 컴포넌트
@@ -196,7 +197,7 @@ view_component/   # 해당 도메인 전용 UI 컴포넌트
 
 ## 화면 전환 흐름
 
-화면에서 직접 `context.go()` 하지 않고 `authStateProvider` 상태만 바꾸면 `RouterGuardProvider` 가 화면을 결정합니다.
+화면에서 직접 `context.go()` 하지 않고 `AuthBloc` 에 이벤트만 보내면 `RouterGuard` 가 화면을 결정합니다.
 
 ```
 앱 실행 → UserModelLoading → /splash
@@ -213,7 +214,7 @@ view_component/   # 해당 도메인 전용 UI 컴포넌트
 - [ ] `lib/common/const/env.dart` 의 Flavor 별 서버 주소 변경
 - [ ] `lib/common/error/app_exception.dart` 의 서버 에러 메세지 파싱(`_parseServerMessage`)을 서버 스펙에 맞게 수정
 - [ ] `lib/common/dio/dio.dart` 의 토큰 재발급 경로(`refreshPath`)와 응답 파싱을 서버 스펙에 맞게 수정
-- [ ] `lib/user/provider/auth_state_provider.dart` 의 자동 로그인(`getMe`), 소셜 로그인 TODO 채우기
+- [ ] `lib/user/bloc/auth_bloc.dart` 의 자동 로그인(`AuthStarted` 처리), 소셜 로그인 TODO 채우기 (`supportedLoginTypes` 에 추가)
 - [ ] `lib/common/pagination/` 의 응답 형식(`CursorPagination`)과 파라미터 이름(`PaginationParams`)을 서버 스펙에 맞게 수정
 - [ ] `lib/common/app_update/repository/app_version_repository.dart` 의 버전 API 경로와 응답 형식, `data.dart` 의 `appStoreId` 변경
 - [ ] 쓰지 않는 권한 삭제 (`AppPermission`, `AndroidManifest.xml`, `Info.plist`, `Podfile`), iOS 권한 사용 이유 문구 수정
