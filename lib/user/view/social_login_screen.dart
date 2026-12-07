@@ -38,7 +38,8 @@ class SocialLoginScreen extends StatelessWidget {
     /// 로그인 실패 시 SnackBar 표시
     return BlocListener<AuthBloc, UserModelBase?>(
       listenWhen: (_, next) => next is UserModelError,
-      listener: (context, _) => showCustomSnackBar(context, l10n.loginFailed, SnackBarType.negative),
+      listener: (context, _) =>
+          showCustomSnackBar(context, l10n.loginFailed, SnackBarType.negative),
       child: Scaffold(
         body: LoaderOverlay(
           isLoading: user is UserModelLoading,
@@ -59,7 +60,11 @@ class SocialLoginScreen extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.rocket_launch_rounded, size: 72, color: AppColor.Primary),
+                      const Icon(
+                        Icons.rocket_launch_rounded,
+                        size: 72,
+                        color: AppColor.Primary,
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         'Flutter Start Pack',
@@ -73,7 +78,10 @@ class SocialLoginScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         l10n.loginSubtitle,
-                        style: TextStyle(fontSize: 14, color: colors.textSecondary),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: colors.textSecondary,
+                        ),
                       ),
                     ],
                   ),
@@ -90,7 +98,8 @@ class SocialLoginScreen extends StatelessWidget {
                   backgroundColor: AppColor.Google_White,
                   textColor: AppColor.Grey_100,
                   borderColor: colors.divider,
-                  onPressed: () => login(SocialLoginType.google, l10n.loginProviderGoogle),
+                  onPressed: () =>
+                      login(SocialLoginType.google, l10n.loginProviderGoogle),
                 ),
 
                 /// 애플 : 다크 테마에서는 검은 배경과 구분되도록 테두리 추가
@@ -102,7 +111,8 @@ class SocialLoginScreen extends StatelessWidget {
                   textColor: Colors.white,
                   logoColor: Colors.white,
                   borderColor: context.isDarkMode ? AppColor.Grey_80 : null,
-                  onPressed: () => login(SocialLoginType.apple, l10n.loginProviderApple),
+                  onPressed: () =>
+                      login(SocialLoginType.apple, l10n.loginProviderApple),
                 ),
 
                 /// 카카오
@@ -112,7 +122,8 @@ class SocialLoginScreen extends StatelessWidget {
                   logoAssetPath: 'asset/svg/logo/logo_kakao.svg',
                   backgroundColor: AppColor.Kakao_Yellow,
                   textColor: AppColor.Grey_100,
-                  onPressed: () => login(SocialLoginType.kakao, l10n.loginProviderKakao),
+                  onPressed: () =>
+                      login(SocialLoginType.kakao, l10n.loginProviderKakao),
                 ),
 
                 /// 네이버
@@ -122,7 +133,8 @@ class SocialLoginScreen extends StatelessWidget {
                   logoAssetPath: 'asset/svg/logo/logo_naver.svg',
                   backgroundColor: AppColor.Naver_Green,
                   textColor: Colors.white,
-                  onPressed: () => login(SocialLoginType.naver, l10n.loginProviderNaver),
+                  onPressed: () =>
+                      login(SocialLoginType.naver, l10n.loginProviderNaver),
                 ),
 
                 const SizedBox(height: 24),

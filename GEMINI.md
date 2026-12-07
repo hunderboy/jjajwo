@@ -26,6 +26,7 @@ Flutter Start Pack은 새 Flutter 앱을 시작할 때 매번 만드는 기본 �
 - Flavor(dev / staging / prod) 환경 분리, 앱 아이콘과 네이티브 스플래시
 - 강제 / 권장 업데이트 체크(앱 시작 시 최소 / 최신 버전 비교)
 - 권한 처리(permission_handler + 설명 / 설정 이동 공통 다이얼로그)
+- 축구 11:11 포메이션 자동 배치(4쿼터 공평 출전, 선호 포지션, 드래그 교체). 지금은 임시로 Splash 후 바로 포메이션 화면으로 이동(`RouterGuard.fixedLocation`)
 
 ## 개발 명령어
 
@@ -92,10 +93,11 @@ lib/
 ├── common/       # 공통 상수, DI(get_it), Dio, 에러, 페이지네이션, 라우터, 테마, 알림, 공통 UI
 ├── user/         # 소셜 로그인, 로그인 상태(AuthBloc)
 ├── lobby/        # 로그인 후 메인 화면(하단 탭: 홈 / 검색 / 마이)
+├── formation/    # 축구 포메이션 자동 배치(선수, 포메이션, 4쿼터 배치 LineupPlanner, FormationCubit)
 └── l10n/         # 다국어 ARB 파일, context.l10n 확장, 생성 코드(gen/)
 ```
 
-기능 폴더마다 `README.md`(common, lobby, user)가 있으니 해당 영역을 수정하기 전에 먼저 읽어 보세요. 각 기능 폴더는 `model/`, `bloc/` 또는 `cubit/`, `repository/`(필요할 때), `view/`, `view_component/`로 나뉩니다. 화면은 `view/`의 스크린이 `view_component/ui_<screen_name>/` 아래 위젯으로 쪼개지는 구조입니다(예: `lobby/view_component/ui_lobby_screen/`).
+기능 폴더마다 `README.md`(common, lobby, user, formation)가 있으니 해당 영역을 수정하기 전에 먼저 읽어 보세요. 각 기능 폴더는 `model/`, `bloc/` 또는 `cubit/`, `repository/`(필요할 때), `view/`, `view_component/`로 나뉩니다. 화면은 `view/`의 스크린이 `view_component/ui_<screen_name>/` 아래 위젯으로 쪼개지는 구조입니다(예: `lobby/view_component/ui_lobby_screen/`).
 
 ### 상태 관리
 - **flutter_bloc**(9.x)으로 상태를 관리합니다. 단순한 상태는 `Cubit`, 이벤트가 여러 개이고 처리 순서 제어가 필요한 상태(인증, 페이지네이션)는 `Bloc`을 씁니다. 새 상태는 `Cubit`을 우선 사용하세요.
@@ -189,6 +191,7 @@ ARB 파일을 수정하면 `flutter gen-l10n`으로 `lib/l10n/gen/`을 갱신합
 - `test/common/pagination/pagination_test.dart`: 커서로 다음 페이지 이어 붙이기, 중복 요청 방지, 실패 / 새로고침, 무한스크롤 위젯
 - `test/common/app_update/`(`AppUpdateCubit`): 버전 비교, 강제 / 권장 / 없음 판단, "나중에" 저장, 확인 실패 시 진행
 - `test/common/permission/permission_request_test.dart`: 권한 상태별 흐름(설명 다이얼로그, OS 요청, 설정 이동, 취소)
+- `test/formation/lineup_planner_test.dart`: 4쿼터 자동 배치(11~22명 공평 출전, 0.5쿼터 교체 표시, 골키퍼 / 선호 포지션), 포메이션 변경 재배치, 드래그 교체, `FormationCubit`
 - Bloc/Cubit은 생성자에 가짜 리포지토리를 넣어 직접 만들어 테스트합니다. 앱 전체 위젯 테스트는 `getIt.reset()` → `setupLocator()` 후 바꿀 대상만 `unregister` → 가짜 객체를 `register`합니다. 목 라이브러리(bloc_test 포함)는 쓰지 않습니다.
 - 위젯 테스트(FakeAsync)에서 쓰는 Bloc은 테스트 본문 안에서 만들고, Bloc 이벤트 처리는 `pumpEventQueue()`나 `tester.pump()`로 진행시킵니다. 처리 중인 핸들러가 있으면 `close()`가 끝날 때까지 기다리므로 순서에 주의합니다.
 - `context.colors`, `context.l10n`을 쓰는 위젯을 테스트할 때는 `MaterialApp`에 `theme: AppTheme.light`와 `localizationsDelegates`를 넣어야 합니다.

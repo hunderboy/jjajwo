@@ -52,7 +52,8 @@ class PaginationListView<T extends IModelWithId> extends StatefulWidget {
   State<PaginationListView<T>> createState() => _PaginationListViewState<T>();
 }
 
-class _PaginationListViewState<T extends IModelWithId> extends State<PaginationListView<T>> {
+class _PaginationListViewState<T extends IModelWithId>
+    extends State<PaginationListView<T>> {
   final _controller = ScrollController();
 
   @override
@@ -96,8 +97,13 @@ class _PaginationListViewState<T extends IModelWithId> extends State<PaginationL
     final state = context.watch<PaginationBloc<T>>().state;
 
     return switch (state) {
-      CursorPaginationLoading() => const Center(child: CircularProgressIndicator()),
-      CursorPaginationError(:final error) => _ErrorView(error: error, onRetry: () => _bloc.add(const PaginationFetched())),
+      CursorPaginationLoading() => const Center(
+        child: CircularProgressIndicator(),
+      ),
+      CursorPaginationError(:final error) => _ErrorView(
+        error: error,
+        onRetry: () => _bloc.add(const PaginationFetched()),
+      ),
       CursorPagination<T>() => _buildList(state),
       // 다른 타입의 CursorPagination 이 들어오는 경우는 없지만 sealed switch 를 위해 둔다.
       CursorPagination() => const SizedBox.shrink(),
@@ -123,7 +129,10 @@ class _PaginationListViewState<T extends IModelWithId> extends State<PaginationL
                 const SizedBox(height: 120),
                 widget.emptyBuilder?.call(context) ??
                     Center(
-                      child: Text(context.l10n.paginationEmpty, style: TextStyle(color: context.colors.textTertiary)),
+                      child: Text(
+                        context.l10n.paginationEmpty,
+                        style: TextStyle(color: context.colors.textTertiary),
+                      ),
                     ),
               ],
             )
@@ -133,7 +142,8 @@ class _PaginationListViewState<T extends IModelWithId> extends State<PaginationL
               padding: widget.padding,
               itemCount: data.length + 1, // 마지막 1개 : 하단 로딩 / 다시 시도
               separatorBuilder: (context, index) => index < data.length - 1
-                  ? (widget.separatorBuilder?.call(context, index) ?? const SizedBox.shrink())
+                  ? (widget.separatorBuilder?.call(context, index) ??
+                        const SizedBox.shrink())
                   : const SizedBox.shrink(),
               itemBuilder: (context, index) {
                 if (index == data.length) return _buildFooter(state);
@@ -149,8 +159,14 @@ class _PaginationListViewState<T extends IModelWithId> extends State<PaginationL
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
           children: [
-            Text(context.l10n.paginationFetchMoreFailed, style: TextStyle(color: context.colors.textTertiary)),
-            TextButton(onPressed: () => _bloc.add(const PaginationFetchedMore()), child: Text(context.l10n.commonRetry)),
+            Text(
+              context.l10n.paginationFetchMoreFailed,
+              style: TextStyle(color: context.colors.textTertiary),
+            ),
+            TextButton(
+              onPressed: () => _bloc.add(const PaginationFetchedMore()),
+              child: Text(context.l10n.commonRetry),
+            ),
           ],
         ),
       );
@@ -159,7 +175,13 @@ class _PaginationListViewState<T extends IModelWithId> extends State<PaginationL
     if (state.meta.hasMore) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 24),
-        child: Center(child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))),
+        child: Center(
+          child: SizedBox(
+            width: 24,
+            height: 24,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
       );
     }
 
@@ -184,14 +206,21 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.wifi_off_rounded, size: 48, color: context.colors.iconSubtle),
+            Icon(
+              Icons.wifi_off_rounded,
+              size: 48,
+              color: context.colors.iconSubtle,
+            ),
             const SizedBox(height: 12),
             Text(l10n.homeLoadFailed),
             const SizedBox(height: 4),
             Text(
               AppException.from(error).message(l10n),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: context.colors.textTertiary),
+              style: TextStyle(
+                fontSize: 13,
+                color: context.colors.textTertiary,
+              ),
             ),
             TextButton(onPressed: onRetry, child: Text(l10n.commonRetry)),
           ],

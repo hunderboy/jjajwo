@@ -17,7 +17,12 @@ class AppVersionInfo {
   final String latestVersion;
   final String? storeUrl;
 
-  const AppVersionInfo({required this.minVersion, required this.latestVersion, this.storeUrl});
+  const AppVersionInfo({
+    required this.minVersion,
+    required this.latestVersion,
+    this.storeUrl,
+  });
 
-  factory AppVersionInfo.fromJson(Map<String, dynamic> json) => _$AppVersionInfoFromJson(json);
+  factory AppVersionInfo.fromJson(Map<String, dynamic> json) =>
+      _$AppVersionInfoFromJson(json);
 }

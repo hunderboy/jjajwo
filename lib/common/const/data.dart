@@ -7,10 +7,11 @@ import 'package:jjajwo/common/const/env.dart';
 const ACCESS_TOKEN_KEY = 'ACCESS_TOKEN';
 const REFRESH_TOKEN_KEY = 'REFRESH_TOKEN';
 const THEME_MODE_KEY = 'THEME_MODE';
-const SKIPPED_UPDATE_VERSION_KEY = 'SKIPPED_UPDATE_VERSION'; // 권장 업데이트에서 "나중에"를 누른 버전
+const SKIPPED_UPDATE_VERSION_KEY =
+    'SKIPPED_UPDATE_VERSION'; // 권장 업데이트에서 "나중에"를 누른 버전
 
 /// 로컬 서버 ip 주소 (localhost 테스트 용)
-const emulatorIp = '10.0.2.2:3000';  // Android Emulator
+const emulatorIp = '10.0.2.2:3000'; // Android Emulator
 const simulatorIp = '127.0.0.1:3000'; // iOS Simulator
 
 /// 현재 내 ip 주소 (로컬 서버 돌릴 때 사용)

@@ -29,7 +29,10 @@ class SearchTab extends StatelessWidget {
             ),
             Expanded(
               child: Center(
-                child: Text(context.l10n.searchEmpty, style: TextStyle(color: context.colors.textTertiary)),
+                child: Text(
+                  context.l10n.searchEmpty,
+                  style: TextStyle(color: context.colors.textTertiary),
+                ),
               ),
             ),
           ],

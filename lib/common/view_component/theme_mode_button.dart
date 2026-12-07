@@ -15,9 +15,21 @@ class ThemeModeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final options = [
-      (mode: ThemeMode.system, label: l10n.themeSystemSetting, icon: Icons.brightness_auto_rounded),
-      (mode: ThemeMode.light, label: l10n.themeLight, icon: Icons.light_mode_rounded),
-      (mode: ThemeMode.dark, label: l10n.themeDark, icon: Icons.dark_mode_rounded),
+      (
+        mode: ThemeMode.system,
+        label: l10n.themeSystemSetting,
+        icon: Icons.brightness_auto_rounded,
+      ),
+      (
+        mode: ThemeMode.light,
+        label: l10n.themeLight,
+        icon: Icons.light_mode_rounded,
+      ),
+      (
+        mode: ThemeMode.dark,
+        label: l10n.themeDark,
+        icon: Icons.dark_mode_rounded,
+      ),
     ];
 
     final themeMode = context.watch<ThemeModeCubit>().state;

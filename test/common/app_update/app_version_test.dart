@@ -23,7 +23,11 @@ void main() {
 
     test('잘못된 형식이면 FormatException', () {
       for (final value in ['', 'abc', '1.x.0', '1.2.3.4', '-1.0.0']) {
-        expect(() => AppVersion.parse(value), throwsFormatException, reason: value);
+        expect(
+          () => AppVersion.parse(value),
+          throwsFormatException,
+          reason: value,
+        );
       }
     });
   });
@@ -51,7 +55,10 @@ void main() {
     });
 
     test('iOS 는 appStoreId 로 앱스토어 주소를 만든다', () {
-      expect(defaultStoreUrl(TargetPlatform.iOS, 'com.example.app'), 'https://apps.apple.com/app/id$appStoreId');
+      expect(
+        defaultStoreUrl(TargetPlatform.iOS, 'com.example.app'),
+        'https://apps.apple.com/app/id$appStoreId',
+      );
     });
   });
 }

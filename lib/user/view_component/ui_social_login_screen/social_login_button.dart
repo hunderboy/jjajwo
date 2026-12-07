@@ -36,7 +36,9 @@ class SocialLoginButton extends StatelessWidget {
           backgroundColor: backgroundColor,
           foregroundColor: textColor,
           side: BorderSide(color: borderColor ?? backgroundColor),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
         child: Stack(
           children: [

@@ -21,5 +21,7 @@ import 'package:jjajwo/common/pagination/model/pagination_params.dart';
 ///
 /// 응답 형식이 다르면 sample/sample_post_pagination.dart 처럼 변환하는 클래스를 만든다.
 abstract interface class IBasePaginationRepository<T extends IModelWithId> {
-  Future<CursorPagination<T>> paginate({PaginationParams params = const PaginationParams()});
+  Future<CursorPagination<T>> paginate({
+    PaginationParams params = const PaginationParams(),
+  });
 }

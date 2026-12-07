@@ -20,9 +20,24 @@ class LobbyMainContent extends StatelessWidget {
   /// 탭 구성 : 탭을 추가/삭제할 때 이 목록만 수정하면 된다.
   /// (탭 이름은 다국어 처리를 위해 context 를 받아 만든다)
   static final List<_LobbyTab> _tabs = [
-    _LobbyTab(label: (l10n) => l10n.tabHome, icon: Icons.home_outlined, activeIcon: Icons.home_rounded, page: const HomeTab()),
-    _LobbyTab(label: (l10n) => l10n.tabSearch, icon: Icons.search_outlined, activeIcon: Icons.search_rounded, page: const SearchTab()),
-    _LobbyTab(label: (l10n) => l10n.tabMy, icon: Icons.person_outline_rounded, activeIcon: Icons.person_rounded, page: const MyPageTab()),
+    _LobbyTab(
+      label: (l10n) => l10n.tabHome,
+      icon: Icons.home_outlined,
+      activeIcon: Icons.home_rounded,
+      page: const HomeTab(),
+    ),
+    _LobbyTab(
+      label: (l10n) => l10n.tabSearch,
+      icon: Icons.search_outlined,
+      activeIcon: Icons.search_rounded,
+      page: const SearchTab(),
+    ),
+    _LobbyTab(
+      label: (l10n) => l10n.tabMy,
+      icon: Icons.person_outline_rounded,
+      activeIcon: Icons.person_rounded,
+      page: const MyPageTab(),
+    ),
   ];
 
   @override
@@ -35,16 +50,24 @@ class LobbyMainContent extends StatelessWidget {
       // 배경 / 선택 색상은 AppTheme.bottomNavigationBarTheme 에서 지정
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        selectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
-        unselectedLabelStyle: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        selectedLabelStyle: const TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedLabelStyle: const TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+        ),
         currentIndex: lobbyPageIndex,
         onTap: onPageChanged,
         items: _tabs
-            .map((tab) => BottomNavigationBarItem(
-                  icon: Icon(tab.icon),
-                  activeIcon: Icon(tab.activeIcon),
-                  label: tab.label(context.l10n),
-                ))
+            .map(
+              (tab) => BottomNavigationBarItem(
+                icon: Icon(tab.icon),
+                activeIcon: Icon(tab.activeIcon),
+                label: tab.label(context.l10n),
+              ),
+            )
             .toList(),
       ),
     );

@@ -12,7 +12,9 @@ import 'package:jjajwo/common/dio/sample/sample_post_model.dart';
 import 'package:jjajwo/common/pagination/model/cursor_pagination_model.dart';
 import 'package:jjajwo/common/pagination/model/pagination_params.dart';
 import 'package:jjajwo/common/pagination/repository/base_pagination_repository.dart';
+import 'package:jjajwo/common/route/router_guard.dart';
 import 'package:jjajwo/common/view/splash_screen.dart';
+import 'package:jjajwo/formation/view/formation_screen.dart';
 import 'package:jjajwo/lobby/lobby_screen.dart';
 import 'package:jjajwo/main.dart';
 import 'package:jjajwo/user/bloc/auth_bloc.dart';
@@ -84,6 +86,7 @@ void main() {
     await getIt.unregister<AuthBloc>();
     await getIt.unregister<AppUpdateCubit>();
     await getIt.unregister<IBasePaginationRepository<SamplePostModel>>();
+    await getIt.unregister<RouterGuard>();
     getIt
       ..registerSingleton<AuthBloc>(authBloc, dispose: (bloc) => bloc.close())
       ..registerSingleton<AppUpdateCubit>(
@@ -92,6 +95,11 @@ void main() {
       )
       ..registerSingleton<IBasePaginationRepository<SamplePostModel>>(
         _EmptyPostRepository(),
+      )
+      // 기본 흐름(Splash → Login → Lobby)을 확인하기 위해 임시 고정 화면 없이 만든다.
+      ..registerSingleton<RouterGuard>(
+        RouterGuard(authBloc: authBloc, appUpdateCubit: appUpdate),
+        dispose: (guard) => guard.dispose(),
       );
   });
 
@@ -142,6 +150,27 @@ void main() {
     await changeUser(tester, null);
 
     expect(find.byType(SocialLoginScreen), findsOneWidget);
+  });
+
+  testWidgets('고정 화면(fixedLocation)을 지정하면 Splash 후 로그인 상태와 상관없이 그 화면으로 간다', (
+    tester,
+  ) async {
+    await getIt.unregister<RouterGuard>();
+    getIt.registerSingleton<RouterGuard>(
+      RouterGuard(
+        authBloc: authBloc,
+        appUpdateCubit: appUpdate,
+        fixedLocation: '/formation',
+      ),
+      dispose: (guard) => guard.dispose(),
+    );
+
+    await pumpApp(tester);
+    expect(find.byType(SplashScreen), findsOneWidget);
+
+    await changeUser(tester, null);
+    expect(find.byType(FormationScreen), findsOneWidget);
+    expect(find.byType(SocialLoginScreen), findsNothing);
   });
 
   test('구글 로그인 중 AuthBloc 이 닫히면 로그인 결과를 버린다', () async {

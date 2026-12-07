@@ -22,15 +22,17 @@ class LocalNotificationService {
 
   static final LocalNotificationService instance = LocalNotificationService._();
 
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
 
   /// Android 8.0+ 알림 채널 (채널 id 는 한 번 만들면 설정 변경이 안 되므로 바꿀 땐 id 자체를 변경)
-  static const AndroidNotificationChannel _defaultChannel = AndroidNotificationChannel(
-    'default_channel',
-    '기본 알림',
-    description: '앱의 기본 알림 채널',
-    importance: Importance.high,
-  );
+  static const AndroidNotificationChannel _defaultChannel =
+      AndroidNotificationChannel(
+        'default_channel',
+        '기본 알림',
+        description: '앱의 기본 알림 채널',
+        importance: Importance.high,
+      );
 
   static const NotificationDetails _defaultDetails = NotificationDetails(
     android: AndroidNotificationDetails(
@@ -50,7 +52,8 @@ class LocalNotificationService {
   );
 
   /// 알림 탭 이벤트 (payload) : 앱이 실행 중일 때 탭한 경우
-  final StreamController<String?> _tapController = StreamController<String?>.broadcast();
+  final StreamController<String?> _tapController =
+      StreamController<String?>.broadcast();
   Stream<String?> get onTap => _tapController.stream;
 
   /// 앱이 종료된 상태에서 알림을 탭해 실행된 경우의 payload (한 번 꺼내면 null)
@@ -82,11 +85,14 @@ class LocalNotificationService {
 
     await _plugin.initialize(
       settings: settings,
-      onDidReceiveNotificationResponse: (response) => _tapController.add(response.payload),
+      onDidReceiveNotificationResponse: (response) =>
+          _tapController.add(response.payload),
     );
 
     await _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(_defaultChannel);
 
     // 종료 상태에서 알림 탭으로 앱이 실행되었는지 확인
@@ -111,14 +117,25 @@ class LocalNotificationService {
 
   /// 알림 권한 요청 (Android 13+ / iOS). 허용 여부 반환
   Future<bool> requestPermission() async {
-    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (android != null) {
       return await android.requestNotificationsPermission() ?? false;
     }
 
-    final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
     if (ios != null) {
-      return await ios.requestPermissions(alert: true, badge: true, sound: true) ?? false;
+      return await ios.requestPermissions(
+            alert: true,
+            badge: true,
+            sound: true,
+          ) ??
+          false;
     }
 
     return false;
@@ -180,6 +197,7 @@ class LocalNotificationService {
   /// 알림 id : 32bit int 범위 내에서 겹치지 않게 생성
   int _generateId() {
     _nextId = (_nextId + 1) % 1000;
-    return (DateTime.now().millisecondsSinceEpoch ~/ 1000 % 2000000) * 1000 + _nextId;
+    return (DateTime.now().millisecondsSinceEpoch ~/ 1000 % 2000000) * 1000 +
+        _nextId;
   }
 }

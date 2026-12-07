@@ -20,7 +20,8 @@ class AppVersion implements Comparable<AppVersion> {
 
     final numbers = parts.map((part) {
       final number = int.tryParse(part);
-      if (number == null || number < 0) throw FormatException('잘못된 버전 형식', value);
+      if (number == null || number < 0)
+        throw FormatException('잘못된 버전 형식', value);
       return number;
     }).toList();
 
@@ -43,7 +44,8 @@ class AppVersion implements Comparable<AppVersion> {
   bool operator >=(AppVersion other) => compareTo(other) >= 0;
 
   @override
-  bool operator ==(Object other) => other is AppVersion && compareTo(other) == 0;
+  bool operator ==(Object other) =>
+      other is AppVersion && compareTo(other) == 0;
 
   @override
   int get hashCode => Object.hash(major, minor, patch);

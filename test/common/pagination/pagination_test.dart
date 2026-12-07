@@ -32,17 +32,25 @@ class FakeRepository implements IBasePaginationRepository<Item> {
   FakeRepository({this.total = 50});
 
   @override
-  Future<CursorPagination<Item>> paginate({PaginationParams params = const PaginationParams()}) async {
+  Future<CursorPagination<Item>> paginate({
+    PaginationParams params = const PaginationParams(),
+  }) async {
     requests.add(params);
     await (gate?.future ?? Future<void>.value());
     if (fail) throw Exception('fail');
 
     final after = int.tryParse(params.after ?? '') ?? 0;
     final count = params.count ?? 20;
-    final items = [for (var id = after + 1; id <= total && id <= after + count; id++) Item(id)];
+    final items = [
+      for (var id = after + 1; id <= total && id <= after + count; id++)
+        Item(id),
+    ];
 
     return CursorPagination(
-      meta: CursorPaginationMeta(hasMore: after + items.length < total, count: items.length),
+      meta: CursorPaginationMeta(
+        hasMore: after + items.length < total,
+        count: items.length,
+      ),
       data: items,
     );
   }
@@ -53,7 +61,8 @@ void main() {
   late PaginationBloc<Item> bloc;
 
   CursorPaginationBase state() => bloc.state;
-  List<int> ids() => (state() as CursorPagination<Item>).data.map((e) => e.id).toList();
+  List<int> ids() =>
+      (state() as CursorPagination<Item>).data.map((e) => e.id).toList();
 
   /// 이벤트 처리가 끝날 때까지 대기 (gate 로 막은 요청은 제외)
   Future<void> settle() => pumpEventQueue();
@@ -196,7 +205,8 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: PaginationListView<Item>(
-                itemBuilder: (_, _, item) => SizedBox(height: 60, child: Text('item ${item.id}')),
+                itemBuilder: (_, _, item) =>
+                    SizedBox(height: 60, child: Text('item ${item.id}')),
               ),
             ),
           ),

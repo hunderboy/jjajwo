@@ -51,7 +51,9 @@ sealed class AppException implements Exception {
         return const CancelledException();
       case DioExceptionType.badCertificate:
       case DioExceptionType.unknown:
-        return inner is SocketException ? const NetworkException() : UnknownException(inner ?? e);
+        return inner is SocketException
+            ? const NetworkException()
+            : UnknownException(inner ?? e);
       case DioExceptionType.badResponse:
         break;
     }
@@ -63,7 +65,10 @@ sealed class AppException implements Exception {
       401 => UnauthorizedException(serverMessage: message),
       403 => ForbiddenException(serverMessage: message),
       404 => NotFoundException(serverMessage: message),
-      final int s when s >= 500 => ServerException(statusCode: s, serverMessage: message),
+      final int s when s >= 500 => ServerException(
+        statusCode: s,
+        serverMessage: message,
+      ),
       _ => BadRequestException(statusCode: status, serverMessage: message),
     };
   }
@@ -90,7 +95,8 @@ sealed class AppException implements Exception {
   };
 
   @override
-  String toString() => '$runtimeType(statusCode: $statusCode, serverMessage: $serverMessage)';
+  String toString() =>
+      '$runtimeType(statusCode: $statusCode, serverMessage: $serverMessage)';
 }
 
 /// 인터넷 연결 없음 / 서버에 연결할 수 없음

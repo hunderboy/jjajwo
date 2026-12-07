@@ -30,8 +30,16 @@ class HomeTab extends StatelessWidget {
               backgroundColor: context.colors.surfaceSubtle,
               child: Text('${item.id}', style: const TextStyle(fontSize: 12)),
             ),
-            title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-            subtitle: Text(item.content, maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: Text(
+              item.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Text(
+              item.content,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ),
       ),

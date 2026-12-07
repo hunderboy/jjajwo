@@ -182,6 +182,7 @@ lib/
 ├── common/       # 공통 : 상수, DI, dio, 라우팅, 테마, 알림, 공통 UI → lib/common/README.md
 ├── user/         # 소셜 로그인, 로그인 상태(AuthBloc)                   → lib/user/README.md
 ├── lobby/        # 로그인 후 메인 화면 (탭 : 홈 / 검색 / 마이)       → lib/lobby/README.md
+├── formation/    # 축구 11:11 포메이션 자동 배치                     → lib/formation/README.md
 └── l10n/         # 다국어 ARB 파일 + 생성 코드(gen/)
 ```
 

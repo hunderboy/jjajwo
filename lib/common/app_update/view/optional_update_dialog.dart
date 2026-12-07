@@ -9,7 +9,10 @@ import 'package:jjajwo/l10n/l10n.dart';
 /// 어느 버튼을 눌러도 AppUpdateCubit 이 None 이 되어 RouterGuard 가 다음 화면으로 보낸다.
 ///   나중에   : 이 버전은 다시 묻지 않음
 ///   업데이트 : 스토어를 열고 앱은 평소대로 진행
-Future<void> showOptionalUpdateDialog(BuildContext context, AppUpdateOptional status) {
+Future<void> showOptionalUpdateDialog(
+  BuildContext context,
+  AppUpdateOptional status,
+) {
   return showDialog<void>(
     context: context,
     barrierDismissible: false,

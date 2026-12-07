@@ -26,21 +26,25 @@ class FakeServerAdapter implements HttpClientAdapter {
 
     if (options.path.endsWith(CustomInterceptor.refreshPath)) {
       refreshCount++;
-      if (refreshStatus != 200) return _json({'message': 'refresh failed'}, refreshStatus);
+      if (refreshStatus != 200)
+        return _json({'message': 'refresh failed'}, refreshStatus);
       return _json({'accessToken': validToken}, 200);
     }
 
     final ok = options.headers['authorization'] == 'Bearer $validToken';
-    return ok ? _json({'ok': true}, 200) : _json({'message': 'unauthorized'}, 401);
+    return ok
+        ? _json({'ok': true}, 200)
+        : _json({'message': 'unauthorized'}, 401);
   }
 
-  ResponseBody _json(Map<String, dynamic> body, int status) => ResponseBody.fromString(
-    jsonEncode(body),
-    status,
-    headers: {
-      Headers.contentTypeHeader: [Headers.jsonContentType],
-    },
-  );
+  ResponseBody _json(Map<String, dynamic> body, int status) =>
+      ResponseBody.fromString(
+        jsonEncode(body),
+        status,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
 
   @override
   void close({bool force = false}) {}
@@ -74,8 +78,10 @@ void main() {
       );
   });
 
-  Future<Response<dynamic>> authedGet() =>
-      dio.get('https://api.test/me', options: Options(headers: {'accessToken': 'true'}));
+  Future<Response<dynamic>> authedGet() => dio.get(
+    'https://api.test/me',
+    options: Options(headers: {'accessToken': 'true'}),
+  );
 
   test('accessToken 헤더를 저장된 토큰으로 바꿔서 보낸다', () async {
     server.validToken = 'old-access';
@@ -92,12 +98,22 @@ void main() {
 
     await expectLater(
       authedGet(),
-      throwsA(isA<DioException>().having((e) => e.type, 'type', DioExceptionType.cancel)),
+      throwsA(
+        isA<DioException>().having(
+          (e) => e.type,
+          'type',
+          DioExceptionType.cancel,
+        ),
+      ),
     );
   });
 
   test('동시에 여러 요청이 401 을 받아도 토큰 재발급은 한 번만 한다', () async {
-    final responses = await Future.wait([authedGet(), authedGet(), authedGet()]);
+    final responses = await Future.wait([
+      authedGet(),
+      authedGet(),
+      authedGet(),
+    ]);
 
     expect(responses.map((r) => r.statusCode), everyElement(200));
     expect(server.refreshCount, 1);
@@ -120,7 +136,10 @@ void main() {
   });
 
   test('토큰을 쓰지 않은 요청의 401 은 재발급 없이 그대로 에러를 던진다', () async {
-    await expectLater(dio.get('https://api.test/public'), throwsA(isA<DioException>()));
+    await expectLater(
+      dio.get('https://api.test/public'),
+      throwsA(isA<DioException>()),
+    );
     expect(server.refreshCount, 0);
   });
 }

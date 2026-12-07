@@ -4,6 +4,7 @@ import 'package:jjajwo/common/app_update/view/force_update_screen.dart';
 import 'package:jjajwo/common/view/notification_test_screen.dart';
 import 'package:jjajwo/common/view/permission_test_screen.dart';
 import 'package:jjajwo/common/view/splash_screen.dart';
+import 'package:jjajwo/formation/view/formation_screen.dart';
 import 'package:jjajwo/lobby/lobby_screen.dart';
 import 'package:jjajwo/user/view/social_login_screen.dart';
 
@@ -49,6 +50,12 @@ List<GoRoute> buildAppRoutes() => [
     path: '/update',
     name: ForceUpdateScreen.routeName,
     builder: (_, _) => const ForceUpdateScreen(),
+  ),
+  // 포메이션 자동 배치 (지금은 RouterGuard.fixedLocation 으로 Splash 후 바로 이동)
+  GoRoute(
+    path: '/formation',
+    name: FormationScreen.routeName,
+    builder: (_, _) => const FormationScreen(),
   ),
   GoRoute(
     path: '/login',

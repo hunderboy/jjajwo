@@ -13,20 +13,26 @@ import 'package:jjajwo/common/pagination/repository/base_pagination_repository.d
 ///
 /// jsonplaceholder 응답(List)을 CursorPagination 으로 변환한다.
 /// 게시글 id 가 1 부터 순서대로라서 "after = 마지막 id" 를 "_start = 건너뛸 개수" 로 그대로 쓸 수 있다.
-class SamplePostPaginationRepository implements IBasePaginationRepository<SamplePostModel> {
+class SamplePostPaginationRepository
+    implements IBasePaginationRepository<SamplePostModel> {
   final SampleRepository api;
 
   SamplePostPaginationRepository(this.api);
 
   @override
-  Future<CursorPagination<SamplePostModel>> paginate({PaginationParams params = const PaginationParams()}) async {
+  Future<CursorPagination<SamplePostModel>> paginate({
+    PaginationParams params = const PaginationParams(),
+  }) async {
     final count = params.count ?? 20;
     final start = int.tryParse(params.after ?? '') ?? 0;
 
     final items = await api.getPostsPage(start, count);
 
     return CursorPagination(
-      meta: CursorPaginationMeta(hasMore: items.length == count, count: items.length),
+      meta: CursorPaginationMeta(
+        hasMore: items.length == count,
+        count: items.length,
+      ),
       data: items,
     );
   }

@@ -88,5 +88,23 @@
   "errorForbidden": "You don't have permission.",
   "errorNotFound": "The requested item couldn't be found.",
   "errorServer": "Something went wrong on the server. Please try again later.",
-  "errorUnknown": "An unknown error occurred."
+  "errorUnknown": "An unknown error occurred.",
+
+  "formationTitle": "Formation",
+  "formationAutoAssign": "Auto assign",
+  "formationQuarter": "Q{quarter}",
+  "@formationQuarter": {
+    "placeholders": {
+      "quarter": { "type": "int", "example": "1" }
+    }
+  },
+  "formationOurTeam": "Our team",
+  "formationMercenary": "Guest players",
+  "formationPlayed": "{quarters} Q",
+  "@formationPlayed": {
+    "placeholders": {
+      "quarters": { "type": "String", "example": "2.5" }
+    }
+  },
+  "formationDragHint": "Long-press a player and drop onto the pitch to swap."
 }

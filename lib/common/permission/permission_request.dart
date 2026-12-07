@@ -36,7 +36,9 @@ Future<bool> requestAppPermission(
   final status = await service.status(appPermission.permission);
 
   switch (status) {
-    case PermissionStatus.granted || PermissionStatus.limited || PermissionStatus.provisional:
+    case PermissionStatus.granted ||
+        PermissionStatus.limited ||
+        PermissionStatus.provisional:
       return true;
 
     case PermissionStatus.restricted:
@@ -51,7 +53,11 @@ Future<bool> requestAppPermission(
     case PermissionStatus.denied:
       if (rationale != null) {
         if (!context.mounted) return false;
-        final agreed = await _showRationaleDialog(context, appPermission, rationale);
+        final agreed = await _showRationaleDialog(
+          context,
+          appPermission,
+          rationale,
+        );
         if (!agreed) return false;
       }
       final result = await service.request(appPermission.permission);
@@ -64,7 +70,11 @@ Future<bool> requestAppPermission(
 }
 
 /// OS 팝업 전에 권한이 왜 필요한지 설명 (계속 / 취소)
-Future<bool> _showRationaleDialog(BuildContext context, AppPermission appPermission, String rationale) async {
+Future<bool> _showRationaleDialog(
+  BuildContext context,
+  AppPermission appPermission,
+  String rationale,
+) async {
   final l10n = context.l10n;
   final result = await showDialog<bool>(
     context: context,
@@ -73,8 +83,14 @@ Future<bool> _showRationaleDialog(BuildContext context, AppPermission appPermiss
       title: Text(l10n.permissionRationaleTitle(appPermission.label(l10n))),
       content: Text(rationale),
       actions: [
-        TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.commonCancel)),
-        FilledButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: Text(l10n.permissionContinue)),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(l10n.permissionContinue),
+        ),
       ],
     ),
   );
@@ -82,7 +98,10 @@ Future<bool> _showRationaleDialog(BuildContext context, AppPermission appPermiss
 }
 
 /// 권한이 꺼져 있어 앱에서 다시 물어볼 수 없을 때 설정 화면으로 안내 (설정으로 이동 / 취소)
-Future<bool> _showSettingsDialog(BuildContext context, AppPermission appPermission) async {
+Future<bool> _showSettingsDialog(
+  BuildContext context,
+  AppPermission appPermission,
+) async {
   final l10n = context.l10n;
   final label = appPermission.label(l10n);
   final result = await showDialog<bool>(
@@ -92,8 +111,14 @@ Future<bool> _showSettingsDialog(BuildContext context, AppPermission appPermissi
       title: Text(l10n.permissionSettingsTitle(label)),
       content: Text(l10n.permissionSettingsMessage(label)),
       actions: [
-        TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.commonCancel)),
-        FilledButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: Text(l10n.permissionOpenSettings)),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(l10n.permissionOpenSettings),
+        ),
       ],
     ),
   );

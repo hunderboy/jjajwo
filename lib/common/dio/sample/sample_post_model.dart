@@ -30,6 +30,7 @@ class SamplePostModel implements IModelWithId {
     required this.content,
   });
 
-  factory SamplePostModel.fromJson(Map<String, dynamic> json) => _$SamplePostModelFromJson(json);
+  factory SamplePostModel.fromJson(Map<String, dynamic> json) =>
+      _$SamplePostModelFromJson(json);
   Map<String, dynamic> toJson() => _$SamplePostModelToJson(this);
 }

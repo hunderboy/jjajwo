@@ -11,7 +11,8 @@ class PermissionService {
 
   /// OS 권한 팝업 띄우기
   /// 이미 거부했거나 "다시 묻지 않음" 상태면 팝업 없이 결과만 돌아온다.
-  Future<PermissionStatus> request(Permission permission) => permission.request();
+  Future<PermissionStatus> request(Permission permission) =>
+      permission.request();
 
   /// 앱 설정 화면 열기
   Future<bool> openSettings() => openAppSettings();

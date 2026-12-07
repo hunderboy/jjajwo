@@ -16,7 +16,10 @@ class FakePermissionService implements PermissionService {
   int requestCalls = 0;
   int openSettingsCalls = 0;
 
-  FakePermissionService({required this.currentStatus, this.requestResult = PermissionStatus.granted});
+  FakePermissionService({
+    required this.currentStatus,
+    this.requestResult = PermissionStatus.granted,
+  });
 
   @override
   Future<PermissionStatus> status(Permission permission) async => currentStatus;
@@ -56,7 +59,11 @@ void main() {
           builder: (context) => Scaffold(
             body: TextButton(
               onPressed: () async {
-                result = await requestAppPermission(context, AppPermission.camera, rationale: rationale);
+                result = await requestAppPermission(
+                  context,
+                  AppPermission.camera,
+                  rationale: rationale,
+                );
               },
               child: const Text('request'),
             ),
@@ -123,7 +130,10 @@ void main() {
   });
 
   testWidgets('OS 팝업에서 거부(denied)하면 다이얼로그 없이 false', (tester) async {
-    service = FakePermissionService(currentStatus: PermissionStatus.denied, requestResult: PermissionStatus.denied);
+    service = FakePermissionService(
+      currentStatus: PermissionStatus.denied,
+      requestResult: PermissionStatus.denied,
+    );
 
     await pumpAndRequest(tester);
 
@@ -131,7 +141,9 @@ void main() {
     expect(find.byType(AlertDialog), findsNothing);
   });
 
-  testWidgets('요청 결과가 permanentlyDenied 면 설정 다이얼로그를 띄운다 (Android "다시 묻지 않음")', (tester) async {
+  testWidgets('요청 결과가 permanentlyDenied 면 설정 다이얼로그를 띄운다 (Android "다시 묻지 않음")', (
+    tester,
+  ) async {
     service = FakePermissionService(
       currentStatus: PermissionStatus.denied,
       requestResult: PermissionStatus.permanentlyDenied,
@@ -149,7 +161,9 @@ void main() {
   });
 
   testWidgets('설정에서 꺼져 있으면 설정 다이얼로그를 띄우고, 이동을 누르면 설정 화면을 연다', (tester) async {
-    service = FakePermissionService(currentStatus: PermissionStatus.permanentlyDenied);
+    service = FakePermissionService(
+      currentStatus: PermissionStatus.permanentlyDenied,
+    );
 
     await pumpAndRequest(tester);
 
@@ -164,7 +178,9 @@ void main() {
   });
 
   testWidgets('설정 다이얼로그에서 취소하면 설정 화면을 열지 않는다', (tester) async {
-    service = FakePermissionService(currentStatus: PermissionStatus.permanentlyDenied);
+    service = FakePermissionService(
+      currentStatus: PermissionStatus.permanentlyDenied,
+    );
 
     await pumpAndRequest(tester);
     await tester.tap(find.text('취소'));

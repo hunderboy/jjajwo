@@ -30,23 +30,38 @@ class ForceUpdateScreen extends StatelessWidget {
             child: Column(
               children: [
                 const Spacer(),
-                const Icon(Icons.system_update_rounded, size: 80, color: AppColor.Primary),
+                const Icon(
+                  Icons.system_update_rounded,
+                  size: 80,
+                  color: AppColor.Primary,
+                ),
                 const SizedBox(height: 24),
                 Text(
                   l10n.updateRequiredTitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: colors.textPrimary),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: colors.textPrimary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   l10n.updateRequiredMessage,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 15, height: 1.5, color: colors.textSecondary),
+                  style: TextStyle(
+                    fontSize: 15,
+                    height: 1.5,
+                    color: colors.textSecondary,
+                  ),
                 ),
                 if (status is AppUpdateRequired) ...[
                   const SizedBox(height: 16),
                   Text(
-                    l10n.updateVersionInfo(status.currentVersion, status.info.minVersion),
+                    l10n.updateVersionInfo(
+                      status.currentVersion,
+                      status.info.minVersion,
+                    ),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 13, color: colors.textTertiary),
                   ),

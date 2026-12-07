@@ -21,14 +21,19 @@ class NotificationTestScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final service = getIt<LocalNotificationService>();
-    final fromNotification = GoRouterState.of(context).uri.queryParameters['from'] == 'notification';
+    final fromNotification =
+        GoRouterState.of(context).uri.queryParameters['from'] == 'notification';
     final colors = context.colors;
     final l10n = context.l10n;
 
     Future<bool> ensurePermission() async {
       final granted = await service.requestPermission();
       if (!granted && context.mounted) {
-        showCustomSnackBar(context, l10n.notificationPermissionDenied, SnackBarType.negative);
+        showCustomSnackBar(
+          context,
+          l10n.notificationPermissionDenied,
+          SnackBarType.negative,
+        );
       }
       return granted;
     }
@@ -91,9 +96,13 @@ class NotificationTestScreen extends StatelessWidget {
           TextButton(
             onPressed: () async {
               await service.cancelAll();
-              if (context.mounted) showCustomSnackBar(context, l10n.notificationCancelledAll);
+              if (context.mounted)
+                showCustomSnackBar(context, l10n.notificationCancelledAll);
             },
-            child: Text(l10n.notificationCancelAll, style: TextStyle(color: colors.danger)),
+            child: Text(
+              l10n.notificationCancelAll,
+              style: TextStyle(color: colors.danger),
+            ),
           ),
           const SizedBox(height: 16),
           Text(

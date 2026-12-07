@@ -26,13 +26,25 @@ sealed class AppUpdateAvailable extends AppUpdateStatus {
   /// 이동할 스토어 주소
   final String storeUrl;
 
-  const AppUpdateAvailable({required this.currentVersion, required this.info, required this.storeUrl});
+  const AppUpdateAvailable({
+    required this.currentVersion,
+    required this.info,
+    required this.storeUrl,
+  });
 }
 
 class AppUpdateOptional extends AppUpdateAvailable {
-  const AppUpdateOptional({required super.currentVersion, required super.info, required super.storeUrl});
+  const AppUpdateOptional({
+    required super.currentVersion,
+    required super.info,
+    required super.storeUrl,
+  });
 }
 
 class AppUpdateRequired extends AppUpdateAvailable {
-  const AppUpdateRequired({required super.currentVersion, required super.info, required super.storeUrl});
+  const AppUpdateRequired({
+    required super.currentVersion,
+    required super.info,
+    required super.storeUrl,
+  });
 }

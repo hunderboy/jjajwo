@@ -21,7 +21,9 @@ class LoaderOverlay extends StatelessWidget {
           const Positioned.fill(
             child: ColoredBox(
               color: Color(0x66000000),
-              child: Center(child: CircularProgressIndicator(color: Colors.white)),
+              child: Center(
+                child: CircularProgressIndicator(color: Colors.white),
+              ),
             ),
           ),
       ],

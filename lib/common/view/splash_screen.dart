@@ -42,7 +42,8 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     // 이후 권장 업데이트로 바뀌면 다이얼로그
     return BlocListener<AppUpdateCubit, AppUpdateStatus>(
-      listenWhen: (previous, next) => next is AppUpdateOptional && previous is! AppUpdateOptional,
+      listenWhen: (previous, next) =>
+          next is AppUpdateOptional && previous is! AppUpdateOptional,
       listener: (_, status) => _showDialog(status as AppUpdateOptional),
       child: _buildBody(),
     );
@@ -70,7 +71,10 @@ class _SplashScreenState extends State<SplashScreen> {
             SizedBox(
               width: 24,
               height: 24,
-              child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+              child: CircularProgressIndicator(
+                color: Colors.white,
+                strokeWidth: 2,
+              ),
             ),
           ],
         ),

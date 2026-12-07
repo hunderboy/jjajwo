@@ -16,15 +16,16 @@ class AppTheme {
 
   static ThemeData _build(Brightness brightness, AppColors colors) {
     final isDark = brightness == Brightness.dark;
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColor.Primary,
-      brightness: brightness,
-    ).copyWith(
-      primary: AppColor.Primary,
-      error: colors.danger,
-      surface: colors.background,
-      onSurface: colors.textPrimary,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColor.Primary,
+          brightness: brightness,
+        ).copyWith(
+          primary: AppColor.Primary,
+          error: colors.danger,
+          surface: colors.background,
+          onSurface: colors.textPrimary,
+        );
 
     return ThemeData(
       brightness: brightness,
@@ -36,14 +37,20 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0, // 스크롤 시 AppBar 색상 변경 방지
         centerTitle: true,
-        systemOverlayStyle: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        systemOverlayStyle: isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: colors.background,
         selectedItemColor: colors.navSelected,
         unselectedItemColor: colors.navUnselected,
       ),
-      dividerTheme: DividerThemeData(color: colors.divider, space: 1, thickness: 1),
+      dividerTheme: DividerThemeData(
+        color: colors.divider,
+        space: 1,
+        thickness: 1,
+      ),
       listTileTheme: ListTileThemeData(
         textColor: colors.textPrimary,
         iconColor: colors.textSecondary,
@@ -52,7 +59,9 @@ class AppTheme {
         fillColor: colors.surfaceSubtle,
         hintStyle: TextStyle(color: colors.textTertiary),
       ),
-      textSelectionTheme: const TextSelectionThemeData(cursorColor: AppColor.Primary),
+      textSelectionTheme: const TextSelectionThemeData(
+        cursorColor: AppColor.Primary,
+      ),
       extensions: [colors],
     );
   }

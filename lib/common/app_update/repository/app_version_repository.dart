@@ -30,7 +30,8 @@ abstract interface class IAppVersionRepository {
 /// TODO: 서버 스펙에 맞게 경로 / 파라미터 / 응답 형식 수정
 @RestApi()
 abstract class AppVersionRepository implements IAppVersionRepository {
-  factory AppVersionRepository(Dio dio, {String? baseUrl}) = _AppVersionRepository;
+  factory AppVersionRepository(Dio dio, {String? baseUrl}) =
+      _AppVersionRepository;
 
   @override
   @GET('/app/version')

@@ -74,7 +74,12 @@ void setupLocator() {
     )
     // 라우팅 -----------------------------------------------------------------------
     ..registerLazySingleton<RouterGuard>(
-      () => RouterGuard(authBloc: getIt(), appUpdateCubit: getIt()),
+      () => RouterGuard(
+        authBloc: getIt(),
+        appUpdateCubit: getIt(),
+        // 임시 : Splash 후 로그인 없이 포메이션 화면으로 (지우면 Login → Lobby 기본 흐름)
+        fixedLocation: '/formation',
+      ),
       dispose: (guard) => guard.dispose(),
     )
     ..registerLazySingleton<GoRouter>(

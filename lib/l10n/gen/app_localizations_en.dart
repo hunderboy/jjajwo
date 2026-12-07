@@ -260,4 +260,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'An unknown error occurred.';
+
+  @override
+  String get formationTitle => 'Formation';
+
+  @override
+  String get formationAutoAssign => 'Auto assign';
+
+  @override
+  String formationQuarter(int quarter) {
+    return 'Q$quarter';
+  }
+
+  @override
+  String get formationOurTeam => 'Our team';
+
+  @override
+  String get formationMercenary => 'Guest players';
+
+  @override
+  String formationPlayed(String quarters) {
+    return '$quarters Q';
+  }
+
+  @override
+  String get formationDragHint =>
+      'Long-press a player and drop onto the pitch to swap.';
 }

@@ -30,6 +30,11 @@ class AppColor {
   static const Grey_20 = Color(0xFFDCDCDE);
   static const Grey_10 = Color(0xFFEEEEF0);
 
+  /// Formation (그라운드는 테마와 상관없이 고정)
+  static const Pitch_Green = Color(0xFF2E8B57);
+  static const Pitch_Line = Color(0x99FFFFFF);
+  static const Substitution_Orange = Color(0xFFFF9500);
+
   /// Social Login
   static const Kakao_Yellow = Color(0xFFFEE500);
   static const Naver_Green = Color(0xFF03C75A);

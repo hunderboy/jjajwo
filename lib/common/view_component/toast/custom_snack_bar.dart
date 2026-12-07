@@ -43,5 +43,9 @@ void showErrorSnackBar(BuildContext context, Object error) {
   final exception = AppException.from(error);
   if (exception is CancelledException) return;
 
-  showCustomSnackBar(context, exception.message(context.l10n), SnackBarType.negative);
+  showCustomSnackBar(
+    context,
+    exception.message(context.l10n),
+    SnackBarType.negative,
+  );
 }

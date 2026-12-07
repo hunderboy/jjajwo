@@ -253,4 +253,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get errorUnknown => '알 수 없는 오류가 발생했어요.';
+
+  @override
+  String get formationTitle => '포메이션';
+
+  @override
+  String get formationAutoAssign => '자동 배치';
+
+  @override
+  String formationQuarter(int quarter) {
+    return '$quarter쿼터';
+  }
+
+  @override
+  String get formationOurTeam => '우리팀';
+
+  @override
+  String get formationMercenary => '용병';
+
+  @override
+  String formationPlayed(String quarters) {
+    return '$quarters쿼터';
+  }
+
+  @override
+  String get formationDragHint => '선수를 길게 눌러 그라운드 자리에 놓으면 교체돼요.';
 }

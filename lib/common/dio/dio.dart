@@ -20,7 +20,10 @@ List<Interceptor> _loggerInterceptors() => [
 /// 공용 Dio
 /// locator.dart 에서 한 번 만들어 등록하고, Repository(Retrofit) 생성 시 `getIt<Dio>()` 로 주입받아 사용한다.
 /// [onLogout] : Refresh 토큰까지 만료되었을 때 호출 (AuthBloc 에 로그아웃 이벤트 전달)
-Dio createDio({required FlutterSecureStorage storage, required VoidCallback onLogout}) {
+Dio createDio({
+  required FlutterSecureStorage storage,
+  required VoidCallback onLogout,
+}) {
   final dio = Dio(_baseOptions());
 
   /// 인터셉터 추가 : PrettyDioLogger (디버그 모드에서만 로그 출력)
@@ -58,8 +61,12 @@ class CustomInterceptor extends QueuedInterceptor {
     required this.onLogout,
     Dio? refreshDio,
     Dio? retryDio,
-  }) : _refreshDio = refreshDio ?? (Dio(_baseOptions())..interceptors.addAll(_loggerInterceptors())),
-       _retryDio = retryDio ?? (Dio(_baseOptions())..interceptors.addAll(_loggerInterceptors()));
+  }) : _refreshDio =
+           refreshDio ??
+           (Dio(_baseOptions())..interceptors.addAll(_loggerInterceptors())),
+       _retryDio =
+           retryDio ??
+           (Dio(_baseOptions())..interceptors.addAll(_loggerInterceptors()));
 
   /// 토큰 재발급 API 경로
   /// TODO: 서버 스펙에 맞게 토큰 재발급 API 경로 수정
@@ -70,10 +77,17 @@ class CustomInterceptor extends QueuedInterceptor {
   /// storage 에서 실제 토큰을 꺼내 `authorization: Bearer $token` 으로 변경한다.
   /// (Retrofit 에서는 @Headers({'accessToken': 'true'}) 로 사용)
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
-    const tokenHeaders = {'accessToken': ACCESS_TOKEN_KEY, 'refreshToken': REFRESH_TOKEN_KEY};
+  void onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    const tokenHeaders = {
+      'accessToken': ACCESS_TOKEN_KEY,
+      'refreshToken': REFRESH_TOKEN_KEY,
+    };
 
-    for (final MapEntry(key: headerName, value: storageKey) in tokenHeaders.entries) {
+    for (final MapEntry(key: headerName, value: storageKey)
+        in tokenHeaders.entries) {
       if (options.headers[headerName] != 'true') continue;
 
       options.headers.remove(headerName);
@@ -98,13 +112,16 @@ class CustomInterceptor extends QueuedInterceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
     if (kDebugMode) {
-      debugPrint('[ERR] [${err.requestOptions.method}] ${err.requestOptions.uri}');
+      debugPrint(
+        '[ERR] [${err.requestOptions.method}] ${err.requestOptions.uri}',
+      );
     }
 
     final options = err.requestOptions;
-    final isStatus401 = err.response?.statusCode == 401;           // 엑세스 토큰 문제
-    final isPathRefresh = options.path.endsWith(refreshPath);     // 토큰 재발급 요청 중 에러
-    final usedAuth = options.headers['authorization'] as String?; // 실패한 요청에 사용한 토큰
+    final isStatus401 = err.response?.statusCode == 401; // 엑세스 토큰 문제
+    final isPathRefresh = options.path.endsWith(refreshPath); // 토큰 재발급 요청 중 에러
+    final usedAuth =
+        options.headers['authorization'] as String?; // 실패한 요청에 사용한 토큰
 
     // 401 이 아니거나, 토큰을 쓰지 않은 요청이면 그대로 에러를 던진다.
     if (!isStatus401 || isPathRefresh || usedAuth == null) {
@@ -114,7 +131,8 @@ class CustomInterceptor extends QueuedInterceptor {
     try {
       // 큐에서 앞선 요청이 이미 토큰을 재발급했다면 → 재발급 없이 새 토큰으로 재전송
       final currentAccessToken = await storage.read(key: ACCESS_TOKEN_KEY);
-      if (currentAccessToken != null && usedAuth != 'Bearer $currentAccessToken') {
+      if (currentAccessToken != null &&
+          usedAuth != 'Bearer $currentAccessToken') {
         return handler.resolve(await _retry(options, currentAccessToken));
       }
 

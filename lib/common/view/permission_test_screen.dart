@@ -21,7 +21,8 @@ class PermissionTestScreen extends StatefulWidget {
   State<PermissionTestScreen> createState() => _PermissionTestScreenState();
 }
 
-class _PermissionTestScreenState extends State<PermissionTestScreen> with WidgetsBindingObserver {
+class _PermissionTestScreenState extends State<PermissionTestScreen>
+    with WidgetsBindingObserver {
   final Map<AppPermission, PermissionStatus> _statuses = {};
 
   @override
@@ -73,7 +74,10 @@ class _PermissionTestScreenState extends State<PermissionTestScreen> with Widget
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-            child: Text(l10n.permissionTestDescription, style: TextStyle(color: colors.textSecondary)),
+            child: Text(
+              l10n.permissionTestDescription,
+              style: TextStyle(color: colors.textSecondary),
+            ),
           ),
           for (final appPermission in AppPermission.values) ...[
             ListTile(
@@ -83,7 +87,9 @@ class _PermissionTestScreenState extends State<PermissionTestScreen> with Widget
               trailing: Text(
                 _statusLabel(l10n, _statuses[appPermission]),
                 style: TextStyle(
-                  color: _statuses[appPermission]?.isGranted == true ? colors.navSelected : colors.textTertiary,
+                  color: _statuses[appPermission]?.isGranted == true
+                      ? colors.navSelected
+                      : colors.textTertiary,
                 ),
               ),
               onTap: () => _request(appPermission),
@@ -95,13 +101,15 @@ class _PermissionTestScreenState extends State<PermissionTestScreen> with Widget
     );
   }
 
-  String _statusLabel(AppLocalizations l10n, PermissionStatus? status) => switch (status) {
-    null => '',
-    PermissionStatus.granted => l10n.permissionStatusGranted,
-    PermissionStatus.denied => l10n.permissionStatusDenied,
-    PermissionStatus.permanentlyDenied => l10n.permissionStatusPermanentlyDenied,
-    PermissionStatus.restricted => l10n.permissionStatusRestricted,
-    PermissionStatus.limited => l10n.permissionStatusLimited,
-    PermissionStatus.provisional => l10n.permissionStatusProvisional,
-  };
+  String _statusLabel(AppLocalizations l10n, PermissionStatus? status) =>
+      switch (status) {
+        null => '',
+        PermissionStatus.granted => l10n.permissionStatusGranted,
+        PermissionStatus.denied => l10n.permissionStatusDenied,
+        PermissionStatus.permanentlyDenied =>
+          l10n.permissionStatusPermanentlyDenied,
+        PermissionStatus.restricted => l10n.permissionStatusRestricted,
+        PermissionStatus.limited => l10n.permissionStatusLimited,
+        PermissionStatus.provisional => l10n.permissionStatusProvisional,
+      };
 }

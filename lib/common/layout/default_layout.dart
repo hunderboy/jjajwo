@@ -26,7 +26,8 @@ class DefaultLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: backgroundColor, // null 이면 테마의 scaffoldBackgroundColor 사용
+      backgroundColor:
+          backgroundColor, // null 이면 테마의 scaffoldBackgroundColor 사용
       appBar: _renderAppBar(),
       body: SafeArea(bottom: safeAreaBottom, child: body),
       bottomNavigationBar: bottomNavigationBar,

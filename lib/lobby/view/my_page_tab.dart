@@ -28,13 +28,19 @@ class MyPageTab extends StatelessWidget {
         children: [
           if (user is UserModel)
             ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 12,
+              ),
               leading: CircleAvatar(
                 radius: 26,
                 backgroundColor: colors.surfaceSubtle,
                 child: Icon(Icons.person_rounded, color: colors.textTertiary),
               ),
-              title: Text(user.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+              title: Text(
+                user.name,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
               subtitle: Text('${user.email} · ${user.loginType.name}'),
             ),
           const Divider(height: 1),
@@ -49,13 +55,23 @@ class MyPageTab extends StatelessWidget {
                 SegmentedButton<ThemeMode>(
                   showSelectedIcon: false,
                   segments: [
-                    ButtonSegment(value: ThemeMode.system, label: Text(l10n.themeSystem)),
-                    ButtonSegment(value: ThemeMode.light, label: Text(l10n.themeLight)),
-                    ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
+                    ButtonSegment(
+                      value: ThemeMode.system,
+                      label: Text(l10n.themeSystem),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.light,
+                      label: Text(l10n.themeLight),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.dark,
+                      label: Text(l10n.themeDark),
+                    ),
                   ],
                   selected: {themeMode},
-                  onSelectionChanged: (selected) =>
-                      context.read<ThemeModeCubit>().setThemeMode(selected.first),
+                  onSelectionChanged: (selected) => context
+                      .read<ThemeModeCubit>()
+                      .setThemeMode(selected.first),
                 ),
               ],
             ),
@@ -82,7 +98,8 @@ class MyPageTab extends StatelessWidget {
             leading: Icon(Icons.logout_rounded, color: colors.danger),
             title: Text(l10n.myLogout, style: TextStyle(color: colors.danger)),
             // 로그아웃 이벤트로 상태가 null 이 되면 RouterGuard 가 로그인 화면으로 이동시킨다.
-            onTap: () => context.read<AuthBloc>().add(const AuthLogoutRequested()),
+            onTap: () =>
+                context.read<AuthBloc>().add(const AuthLogoutRequested()),
           ),
         ],
       ),

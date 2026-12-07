@@ -33,11 +33,16 @@ class CursorPagination<T> extends CursorPaginationBase {
   CursorPagination({required this.meta, required this.data});
 
   CursorPagination<T> copyWith({CursorPaginationMeta? meta, List<T>? data}) {
-    return CursorPagination<T>(meta: meta ?? this.meta, data: data ?? this.data);
+    return CursorPagination<T>(
+      meta: meta ?? this.meta,
+      data: data ?? this.data,
+    );
   }
 
-  factory CursorPagination.fromJson(Map<String, dynamic> json, T Function(Object? json) fromJsonT) =>
-      _$CursorPaginationFromJson(json, fromJsonT);
+  factory CursorPagination.fromJson(
+    Map<String, dynamic> json,
+    T Function(Object? json) fromJsonT,
+  ) => _$CursorPaginationFromJson(json, fromJsonT);
 }
 
 @JsonSerializable(createToJson: false)
@@ -50,7 +55,8 @@ class CursorPaginationMeta {
 
   CursorPaginationMeta({required this.hasMore, this.count});
 
-  factory CursorPaginationMeta.fromJson(Map<String, dynamic> json) => _$CursorPaginationMetaFromJson(json);
+  factory CursorPaginationMeta.fromJson(Map<String, dynamic> json) =>
+      _$CursorPaginationMetaFromJson(json);
 }
 
 /// 다음 페이지 불러오는 중
@@ -62,5 +68,9 @@ class CursorPaginationFetchingMore<T> extends CursorPagination<T> {
 class CursorPaginationFetchMoreError<T> extends CursorPagination<T> {
   final Object error;
 
-  CursorPaginationFetchMoreError({required super.meta, required super.data, required this.error});
+  CursorPaginationFetchMoreError({
+    required super.meta,
+    required super.data,
+    required this.error,
+  });
 }

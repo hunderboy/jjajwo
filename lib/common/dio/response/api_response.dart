@@ -9,12 +9,9 @@ class ApiResponse {
   final String? message;
   final String? error;
 
-  ApiResponse({
-    required this.statusCode,
-    this.message,
-    this.error,
-  });
+  ApiResponse({required this.statusCode, this.message, this.error});
 
-  factory ApiResponse.fromJson(Map<String, dynamic> json) => _$ApiResponseFromJson(json);
+  factory ApiResponse.fromJson(Map<String, dynamic> json) =>
+      _$ApiResponseFromJson(json);
   Map<String, dynamic> toJson() => _$ApiResponseToJson(this);
 }

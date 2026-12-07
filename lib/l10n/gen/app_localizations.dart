@@ -553,6 +553,48 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'알 수 없는 오류가 발생했어요.'**
   String get errorUnknown;
+
+  /// No description provided for @formationTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'포메이션'**
+  String get formationTitle;
+
+  /// No description provided for @formationAutoAssign.
+  ///
+  /// In ko, this message translates to:
+  /// **'자동 배치'**
+  String get formationAutoAssign;
+
+  /// No description provided for @formationQuarter.
+  ///
+  /// In ko, this message translates to:
+  /// **'{quarter}쿼터'**
+  String formationQuarter(int quarter);
+
+  /// No description provided for @formationOurTeam.
+  ///
+  /// In ko, this message translates to:
+  /// **'우리팀'**
+  String get formationOurTeam;
+
+  /// No description provided for @formationMercenary.
+  ///
+  /// In ko, this message translates to:
+  /// **'용병'**
+  String get formationMercenary;
+
+  /// No description provided for @formationPlayed.
+  ///
+  /// In ko, this message translates to:
+  /// **'{quarters}쿼터'**
+  String formationPlayed(String quarters);
+
+  /// No description provided for @formationDragHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'선수를 길게 눌러 그라운드 자리에 놓으면 교체돼요.'**
+  String get formationDragHint;
 }
 
 class _AppLocalizationsDelegate
